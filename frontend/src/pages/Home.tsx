@@ -17,7 +17,7 @@ import {LoadState, RecipeCard} from '../components';
 import {useResource, useStore} from '../context';
 import {getRecipeNutrition, OFFICE_LUNCH_OPTIONS, type OfficeLunchOption} from '../nutrition';
 import {RecipePhotoCredit, RecipeVisual} from '../recipe-art';
-import {RECIPE_PHOTOS} from '../recipe-photos';
+import './home.css';
 import {
   getTasteProfile,
   openTasteOnboarding,
@@ -29,55 +29,10 @@ import {
 } from '../taste';
 import type {Recipe} from '../types';
 
-interface HeroSpotlightDish {
-  id: 'thit-kho-trung' | 'dau-hu-nhoi-thit-sot-ca' | 'rau-muong-xao';
-  title: string;
-  shortTitle: string;
-  tag: string;
-  description: string;
-  price: number;
-  minutes: number;
-  kcal: number;
-  pills: string[];
-}
-
-const HERO_SPOTLIGHT_DISHES: HeroSpotlightDish[] = [
-  {
-    id: 'thit-kho-trung',
-    title: 'Thịt kho trứng nước dừa',
-    shortTitle: 'Thịt kho trứng',
-    tag: 'Món mặn đậm đà',
-    description:
-      'Thịt heo kho mềm quyện cùng trứng gà thấm vị nước dừa óng ả, chuẩn hương vị bữa cơm nhà ấm cúng.',
-    price: 58000,
-    minutes: 30,
-    kcal: 540,
-    pills: ['Thịt heo tươi', 'Trứng gà', 'Hành tím']
-  },
-  {
-    id: 'dau-hu-nhoi-thit-sot-ca',
-    title: 'Đậu hũ dồn thịt sốt cà chua',
-    shortTitle: 'Đậu hũ sốt cà',
-    tag: 'Mềm bùi · Dễ tiêu',
-    description:
-      'Đậu hũ non mềm mịn nhồi thịt băm rim trong sốt cà chua chín đỏ, vị thanh dịu hợp cả trẻ nhỏ lẫn người lớn tuổi.',
-    price: 45000,
-    minutes: 25,
-    kcal: 340,
-    pills: ['Đậu hũ non', 'Thịt băm', 'Sốt cà chua']
-  },
-  {
-    id: 'rau-muong-xao',
-    title: 'Rau muống xào tỏi phi',
-    shortTitle: 'Rau muống xào',
-    tag: 'Xanh giòn · 15 phút',
-    description:
-      'Rau muống non xào lửa lớn giữ trọn sắc xanh giòn ngọt, dậy mùi tỏi đập dập phi vàng thơm phức.',
-    price: 25000,
-    minutes: 15,
-    kcal: 150,
-    pills: ['Rau muống non', 'Tỏi phi vàng', 'Dầu hào']
-  }
+const HERO_SPOTLIGHT_DISHES = [
+  {id: 'thit-kho-trung', shortTitle: 'Thịt kho trứng'},
+  {id: 'dau-hu-nhoi-thit-sot-ca', shortTitle: 'Đậu hũ dồn thịt'},
+  {id: 'rau-muong-xao', shortTitle: 'Rau muống xào tỏi'}
 ];
 
 const QUICK_MOODS = [
@@ -105,7 +60,7 @@ export function Home() {
   useEffect(() => subscribeTaste(setTaste), []);
 
   const activeSpotlight = HERO_SPOTLIGHT_DISHES[spotlightIdx] || HERO_SPOTLIGHT_DISHES[0];
-  const spotlightPhoto = RECIPE_PHOTOS[activeSpotlight.id];
+  const spotlightRecipe = (recipes.data || []).find(r => r.id === activeSpotlight.id);
 
   const featured = ['rau-muong-xao', 'thit-kho-trung', 'dau-hu-nhoi-thit-sot-ca'];
   const allRecipes = recipes.data || [];
@@ -118,6 +73,7 @@ export function Home() {
   const personalizedTop = rankedForYou.slice(0, 6);
   const activePersona = PERSONA_DEFINITIONS.find(p => p.id === taste.persona);
   const displayedRecipe = randomRecipe || (hasPersonalization ? personalizedTop[0]?.recipe : allRecipes[0]) || null;
+  const otherSpotlights = HERO_SPOTLIGHT_DISHES.filter(d => d.id !== activeSpotlight.id);
 
   function pickRandom() {
     trackEvent(groupMode ? 'group_pick' : 'random_pick', pickerMode);
@@ -140,44 +96,31 @@ export function Home() {
   }
 
   return (
-    <div className="home-page home-clarity">
-      <section className="home-intro bua-nha-hero" aria-labelledby="hero-title">
-        <div className="home-intro-copy bua-nha-hero-copy">
+    <div className="home-page home-clarity supper-home">
+      <section className="home-intro supper-hero" aria-labelledby="hero-title">
+        <div className="supper-copy">
           <button
             type="button"
-            className="bua-nha-taste-pill"
+            className="supper-taste"
             onClick={openTasteOnboarding}
             title="Tùy chỉnh hồ sơ khẩu vị & sức khỏe"
           >
             <Sparkles size={14} aria-hidden="true" />
             <span>
-              {activePersona
-                ? `Đang cá nhân hóa: ${activePersona.emoji} ${activePersona.title} · Đổi gu`
-                : 'Cá nhân hóa thực đơn theo đối tượng & sức khỏe · Chọn gu'}
+              {activePersona ? `${activePersona.title} · Đổi khẩu vị` : 'Chọn khẩu vị của bạn'}
             </span>
           </button>
 
-          <h1 id="hero-title">
-            Hôm nay ăn gì?
-            <span className="bua-nha-hero-accent">Ngon từ điều giản dị.</span>
-          </h1>
-
-          <p>
-            Chọn món hợp khẩu vị và thể trạng, xem công thức từng bước và tự động lên checklist nguyên liệu kèm chi phí đi chợ dự kiến.
-          </p>
-
-          <div className="bua-nha-value-strip" aria-label="Điểm nổi bật">
-            <span>🍲 60+ món chuẩn vị nhà</span>
-            <span>🧠 AI nhớ thể trạng & dị ứng</span>
-            <span>📝 Checklist đi chợ 1 chạm</span>
-          </div>
+          <h1 id="hero-title">Hôm nay ăn gì?</h1>
+          <p className="supper-intro">Một món quen. Một bữa ngon. Một chút thảnh thơi khi về nhà.</p>
+          <p className="supper-instruction">Chọn món bạn thích, xem cách nấu và ghi lại nguyên liệu cần mua.</p>
 
           <div className="home-intro-actions">
             <Link className="button primary" to="/recipes">
               <span>Xem công thức</span>
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <Link className="text-link bua-nha-ai-cta" to="/assistant">
+            <Link className="supper-secondary" to="/assistant">
               <Sparkles size={16} aria-hidden="true" />
               <span>Nhờ gợi ý theo nhu cầu</span>
               <ArrowRight size={16} aria-hidden="true" />
@@ -185,63 +128,30 @@ export function Home() {
           </div>
         </div>
 
-        <div className="bua-nha-spotlight">
-          <article className="bua-nha-spotlight-card" key={activeSpotlight.id}>
-            <div className="bua-nha-spotlight-photo">
-              <img
-                src={spotlightPhoto.small}
-                alt={activeSpotlight.title}
-                loading="lazy"
-                decoding="async"
-                style={{objectPosition: spotlightPhoto.position || 'center'}}
-              />
-              <span className="bua-nha-spotlight-badge">{activeSpotlight.tag}</span>
-              <span className="bua-nha-spotlight-meta-pill">
-                ⏱ {activeSpotlight.minutes} phút · ~{activeSpotlight.kcal} kcal
-              </span>
-            </div>
-
-            <div className="bua-nha-spotlight-body">
-              <div className="bua-nha-spotlight-title-row">
-                <h2>{activeSpotlight.title}</h2>
-                <strong>≈ {money(activeSpotlight.price)}</strong>
-              </div>
-              <p>{activeSpotlight.description}</p>
-              <div className="bua-nha-spotlight-footer">
-                <div className="bua-nha-spotlight-pills">
-                  {activeSpotlight.pills.map(pill => (
-                    <span key={pill}>{pill}</span>
-                  ))}
-                </div>
-                <Link className="bua-nha-spotlight-link" to={`/cook?ids=${activeSpotlight.id}`}>
-                  <span>Vào bếp nấu</span>
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </article>
-
-          <div className="bua-nha-spotlight-tabs" role="tablist" aria-label="Đổi món tiêu điểm">
-            {HERO_SPOTLIGHT_DISHES.map((dish, idx) => {
-              const active = idx === spotlightIdx;
-              return (
-                <button
-                  type="button"
-                  role="tab"
-                  key={dish.id}
-                  aria-selected={active}
-                  className={`bua-nha-spotlight-tab ${active ? 'active' : ''}`}
-                  onClick={() => setSpotlightIdx(idx)}
-                >
-                  <div>
-                    <strong>{dish.shortTitle}</strong>
-                    <small>{dish.minutes}p · ≈{money(dish.price)}</small>
-                  </div>
-                </button>
-              );
-            })}
+        <div className="supper-table">
+          <Link className="supper-main-photo" to={`/cook?ids=${activeSpotlight.id}`} aria-label={`Xem công thức nổi bật ${spotlightRecipe?.name || activeSpotlight.shortTitle}`}>
+            <RecipeVisual recipe={spotlightRecipe || {id: activeSpotlight.id, name: activeSpotlight.shortTitle}} decorative eager />
+          </Link>
+          <div className="supper-side-photos">
+            {otherSpotlights.map(dish => (
+              <button key={dish.id} type="button" onClick={() => setSpotlightIdx(HERO_SPOTLIGHT_DISHES.findIndex(d => d.id === dish.id))} aria-label={`Chọn món nổi bật ${dish.shortTitle}`}>
+                <RecipeVisual recipe={{id: dish.id, name: dish.shortTitle}} decorative />
+              </button>
+            ))}
+          </div>
+          <div className="supper-dish-note" aria-live="polite">
+            <span>Bữa nhà gợi ý</span>
+            <h2>{spotlightRecipe?.name || activeSpotlight.shortTitle}</h2>
+            {spotlightRecipe && <p><Clock3 size={15} aria-hidden="true" /> {spotlightRecipe.minutes} phút <span>cho {spotlightRecipe.servings} người</span></p>}
+            <Link to={`/cook?ids=${activeSpotlight.id}`}>Nấu món này <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
+        <div className="supper-switcher" role="group" aria-label="Đổi món tiêu điểm">
+          {HERO_SPOTLIGHT_DISHES.map((dish, idx) => (
+            <button key={dish.id} type="button" aria-pressed={idx === spotlightIdx} onClick={() => setSpotlightIdx(idx)}>{dish.shortTitle}</button>
+          ))}
+        </div>
+        <div className="supper-credits">{HERO_SPOTLIGHT_DISHES.map(dish => <RecipePhotoCredit key={dish.id} recipeId={dish.id} />)}</div>
       </section>
 
       <section className="section home-featured" aria-labelledby="recipes-title">

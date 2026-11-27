@@ -115,6 +115,20 @@ test('tablet uses one primary navigation and keeps recipe metadata together', as
   }
 });
 
+test('home food spotlight switches the photo and recipe destination together', async ({page}) => {
+  await page.goto('/');
+  const choices = page.getByRole('group', {name: 'Đổi món tiêu điểm'});
+  await expect(choices.getByRole('button', {name: 'Thịt kho trứng', exact: true})).toHaveAttribute('aria-pressed', 'true');
+  await choices.getByRole('button', {name: 'Đậu hũ dồn thịt', exact: true}).click();
+  await expect(page.locator('.supper-main-photo')).toHaveAttribute('href', '/cook?ids=dau-hu-nhoi-thit-sot-ca');
+  await expect(page.locator('.supper-main-photo [data-recipe-id="dau-hu-nhoi-thit-sot-ca"] img')).toBeVisible();
+  await expect(page.locator('.supper-dish-note h2')).toHaveText('Đậu hũ dồn thịt sốt cà chua');
+  await page.locator('.supper-side-photos').getByRole('button', {name: 'Chọn món nổi bật Rau muống xào tỏi', exact: true}).click();
+  await expect(choices.getByRole('button', {name: 'Rau muống xào tỏi', exact: true})).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.supper-dish-note').getByRole('link', {name: 'Nấu món này'}).click();
+  await expect(page).toHaveURL(/cook\?ids=rau-muong-xao/);
+});
+
 test('recipe pagination resets for filters, search and browser history', async ({page}) => {
   await page.goto('/recipes');
   await expect(page.locator('.recipe-card')).toHaveCount(12);
@@ -162,15 +176,15 @@ test('assistant mode follows URL and browser history without sending messages', 
 
 test('recipe photography uses exact IDs and a neutral fallback on missing or failed images', async ({page}) => {
   await page.goto('/');
-  const photo = page.locator('[data-recipe-id="rau-muong-xao"]');
+  const photo = page.locator('.home-featured [data-recipe-id="rau-muong-xao"]');
   await expect(photo).toHaveAttribute('data-photo-status', 'available');
   await expect(photo.locator('img')).toHaveAttribute('srcset', /480w, .*960w/);
   await expect.poll(() => photo.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  const pork = page.locator('[data-recipe-id="thit-kho-trung"] img');
+  const pork = page.locator('.home-featured [data-recipe-id="thit-kho-trung"] img');
   await expect(pork).toHaveAttribute('srcset', /480w, .*678w/);
   await expect.poll(() => pork.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  await expect(page.locator('.home-featured .recipe-card').filter({has: pork}).getByRole('link', {name: 'HungryHuy', exact: true})).toHaveAttribute('href', /hungryhuy\.com\/how-to-make-thit/);
-  const tofu = page.locator('[data-recipe-id="dau-hu-nhoi-thit-sot-ca"] img');
+  await expect(page.locator('.home-featured .recipe-card').filter({has: page.locator('[data-recipe-id="thit-kho-trung"]')}).getByRole('link', {name: 'HungryHuy', exact: true})).toHaveAttribute('href', /hungryhuy\.com\/how-to-make-thit/);
+  const tofu = page.locator('.home-featured [data-recipe-id="dau-hu-nhoi-thit-sot-ca"] img');
   await expect(tofu).toHaveAttribute('srcset', /480w, .*533w/);
   await expect.poll(() => tofu.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('.recipe-card-link .recipe-photo-credit')).toHaveCount(0);
