@@ -1,5 +1,6 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   ChefHat,
   Clock3,
@@ -73,7 +74,12 @@ export function Home() {
   const personalizedTop = rankedForYou.slice(0, 6);
   const activePersona = PERSONA_DEFINITIONS.find(p => p.id === taste.persona);
   const displayedRecipe = randomRecipe || (hasPersonalization ? personalizedTop[0]?.recipe : allRecipes[0]) || null;
-  const otherSpotlights = HERO_SPOTLIGHT_DISHES.filter(d => d.id !== activeSpotlight.id);
+  const swipeStart = useRef<{x: number; y: number} | null>(null);
+  const swipeHandled = useRef(false);
+
+  function moveSpotlight(direction: number) {
+    setSpotlightIdx(index => (index + direction + HERO_SPOTLIGHT_DISHES.length) % HERO_SPOTLIGHT_DISHES.length);
+  }
 
   function pickRandom() {
     trackEvent(groupMode ? 'group_pick' : 'random_pick', pickerMode);
@@ -97,7 +103,7 @@ export function Home() {
 
   return (
     <div className="home-page home-clarity supper-home">
-      <section className="home-intro supper-hero" aria-labelledby="hero-title">
+      <section className="home-intro table-hero" aria-labelledby="hero-title">
         <div className="supper-copy">
           <button
             type="button"
@@ -128,21 +134,62 @@ export function Home() {
           </div>
         </div>
 
-        <div className="supper-table">
-          <Link className="supper-main-photo" to={`/cook?ids=${activeSpotlight.id}`} aria-label={`Xem công thức nổi bật ${spotlightRecipe?.name || activeSpotlight.shortTitle}`}>
-            <RecipeVisual recipe={spotlightRecipe || {id: activeSpotlight.id, name: activeSpotlight.shortTitle}} decorative eager />
-          </Link>
-          <div className="supper-side-photos">
-            {otherSpotlights.map(dish => (
-              <button key={dish.id} type="button" onClick={() => setSpotlightIdx(HERO_SPOTLIGHT_DISHES.findIndex(d => d.id === dish.id))} aria-label={`Chọn món nổi bật ${dish.shortTitle}`}>
-                <RecipeVisual recipe={{id: dish.id, name: dish.shortTitle}} decorative />
-              </button>
-            ))}
+        <div className="table-experience">
+          <div
+            className="table-stage"
+            role="group"
+            aria-label="Bàn ăn chọn món"
+            onTouchStart={event => {
+              swipeHandled.current = false;
+              swipeStart.current = {x: event.touches[0].clientX, y: event.touches[0].clientY};
+            }}
+            onTouchEnd={event => {
+              if (!swipeStart.current) return;
+              const dx = event.changedTouches[0].clientX - swipeStart.current.x;
+              const dy = event.changedTouches[0].clientY - swipeStart.current.y;
+              if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                swipeHandled.current = true;
+                moveSpotlight(dx < 0 ? 1 : -1);
+              }
+              swipeStart.current = null;
+            }}
+            onTouchCancel={() => { swipeStart.current = null; }}
+          >
+            <span className="table-setting" aria-hidden="true" />
+            {HERO_SPOTLIGHT_DISHES.map((dish, index) => {
+              const offset = (index - spotlightIdx + HERO_SPOTLIGHT_DISHES.length) % HERO_SPOTLIGHT_DISHES.length;
+              const position = offset === 0 ? 'center' : offset === 1 ? 'next' : 'previous';
+              return (
+                <button
+                  type="button"
+                  key={dish.id}
+                  className={`table-dish table-dish-${position}`}
+                  aria-label={`Chọn món nổi bật ${dish.shortTitle}`}
+                  aria-pressed={position === 'center'}
+                  onPointerDown={() => { swipeHandled.current = false; }}
+                  onClick={event => {
+                    if (swipeHandled.current && event.detail !== 0) {
+                      swipeHandled.current = false;
+                      return;
+                    }
+                    setSpotlightIdx(index);
+                  }}
+                >
+                  <RecipeVisual recipe={{id: dish.id, name: dish.shortTitle}} decorative eager />
+                </button>
+              );
+            })}
           </div>
-          <div className="supper-dish-note" aria-live="polite">
-            <span>Bữa nhà gợi ý</span>
-            <h2>{spotlightRecipe?.name || activeSpotlight.shortTitle}</h2>
-            {spotlightRecipe && <p><Clock3 size={15} aria-hidden="true" /> {spotlightRecipe.minutes} phút <span>cho {spotlightRecipe.servings} người</span></p>}
+          <div className="table-navigation">
+            <button type="button" className="table-arrow" onClick={() => moveSpotlight(-1)} aria-label="Món trước"><ArrowLeft size={20} aria-hidden="true" /></button>
+            <span>Chạm để đổi vị</span>
+            <button type="button" className="table-arrow" onClick={() => moveSpotlight(1)} aria-label="Món tiếp theo"><ArrowRight size={20} aria-hidden="true" /></button>
+          </div>
+          <div className="supper-dish-note" aria-live="polite" aria-atomic="true">
+            <div className="table-dish-copy" key={activeSpotlight.id}>
+              <h2>{spotlightRecipe?.name || activeSpotlight.shortTitle}</h2>
+              {spotlightRecipe && <p><Clock3 size={15} aria-hidden="true" /> {spotlightRecipe.minutes} phút <span>cho {spotlightRecipe.servings} người</span></p>}
+            </div>
             <Link to={`/cook?ids=${activeSpotlight.id}`}>Nấu món này <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
