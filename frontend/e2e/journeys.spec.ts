@@ -296,3 +296,31 @@ test('personalization onboarding ranks recipes for selected persona', async ({pa
   await expect(page.getByRole('dialog', {name: /Bạn thích ăn uống theo gu nào/})).toHaveCount(0);
   await expect(page.getByRole('heading', {name: /Đề xuất chuẩn gu Mẹ bầu & Sau sinh/})).toBeVisible();
 });
+
+test('home craving gallery reveals dish photography smoothly on scroll', async ({page}) => {
+  await page.goto('/');
+  const gallery = page.locator('.crave-gallery-section');
+  await expect(gallery).toBeVisible();
+  const cards = gallery.locator('.crave-card');
+  await expect(cards).toHaveCount(6);
+
+  // Scroll through gallery items to trigger IntersectionObserver ScrollReveal
+  for (let i = 0; i < 6; i++) {
+    const slot = gallery.locator(`.crave-slot-${i}`);
+    await slot.scrollIntoViewIfNeeded();
+    await expect(slot).toHaveAttribute('data-revealed', 'true');
+    const img = slot.locator('img');
+    await expect(img).toBeVisible();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  }
+
+  // Last revealed card reaches full opacity and keeps zero horizontal overflow
+  await expect.poll(() =>
+    gallery.locator('.crave-slot-5').evaluate(el => getComputedStyle(el).opacity)
+  ).toBe('1');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+
+  // Clicking a craving dish goes straight to cook view
+  await gallery.locator('.crave-card').first().click();
+  await expect(page).toHaveURL(/\/cook\?ids=tom-rim-man-ngot/);
+});

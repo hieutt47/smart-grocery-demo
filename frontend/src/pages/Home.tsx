@@ -5,6 +5,7 @@ import {
   ChefHat,
   Clock3,
   Dices,
+  Flame,
   Leaf,
   Share2,
   SlidersHorizontal,
@@ -18,6 +19,7 @@ import {LoadState, RecipeCard} from '../components';
 import {useResource, useStore} from '../context';
 import {getRecipeNutrition, OFFICE_LUNCH_OPTIONS, type OfficeLunchOption} from '../nutrition';
 import {RecipePhotoCredit, RecipeVisual} from '../recipe-art';
+import {ScrollReveal} from '../reveal';
 import './home.css';
 import {
   getTasteProfile,
@@ -31,9 +33,81 @@ import {
 import type {Recipe} from '../types';
 
 const HERO_SPOTLIGHT_DISHES = [
-  {id: 'thit-kho-trung', shortTitle: 'Thịt kho trứng'},
-  {id: 'dau-hu-nhoi-thit-sot-ca', shortTitle: 'Đậu hũ dồn thịt'},
-  {id: 'rau-muong-xao', shortTitle: 'Rau muống xào tỏi'}
+  {
+    id: 'thit-kho-trung',
+    shortTitle: 'Thịt kho trứng',
+    cravingNote: 'Ba chỉ mềm tan · Trứng thấm nước dừa óng ả',
+    kcal: 540
+  },
+  {
+    id: 'dau-hu-nhoi-thit-sot-ca',
+    shortTitle: 'Đậu hũ dồn thịt',
+    cravingNote: 'Đậu hũ non mềm bùi · Sốt cà chua chín đỏ sánh quyện',
+    kcal: 340
+  },
+  {
+    id: 'rau-muong-xao',
+    shortTitle: 'Rau muống xào tỏi',
+    cravingNote: 'Rau muống xanh giòn · Dậy hương tỏi phi vàng thơm',
+    kcal: 150
+  }
+];
+
+const CRAVE_GALLERY_DISHES = [
+  {
+    id: 'tom-rim-man-ngot',
+    name: 'Tôm rim mặn ngọt',
+    eyebrow: 'Bắt cơm tuyệt đối',
+    craving: 'Tôm săn giòn quyện sốt caramel hổ phách và tỏi phi thơm nức, cực hao cơm.',
+    minutes: 15,
+    kcal: 310,
+    tags: ['tôm', 'món mặn', 'nhanh']
+  },
+  {
+    id: 'bo-xao-ca-chua',
+    name: 'Bò xào cà chua',
+    eyebrow: 'Thịt mềm mọng vị',
+    craving: 'Thăn bò xào lửa lớn giữ trọn độ ngọt, thấm sốt cà chua chín đỏ và tiêu đen.',
+    minutes: 15,
+    kcal: 380,
+    tags: ['bò', 'eat-clean', 'nhanh']
+  },
+  {
+    id: 'uc-ga-ap-chao-bong-cai',
+    name: 'Ức gà áp chảo bông cải',
+    eyebrow: 'Eat clean ngon miệng',
+    craving: 'Ức gà áp chảo vàng nhẹ mọng nước kèm bông cải xanh giòn, sốt tiêu đen dịu.',
+    minutes: 15,
+    kcal: 330,
+    tags: ['gà', 'eat-clean', 'rau']
+  },
+  {
+    id: 'canh-bi-tom',
+    name: 'Canh bí đỏ nấu tôm',
+    eyebrow: 'Ấm nóng thanh ngọt',
+    craving: 'Bát canh bí đỏ sánh bùi, tôm tươi ngọt nước bốc khói ấm áp chiều về.',
+    minutes: 20,
+    kcal: 190,
+    tags: ['canh', 'tôm', 'eat-clean']
+  },
+  {
+    id: 'ca-basa-ap-chao-chanh',
+    name: 'Cá basa áp chảo sốt chanh',
+    eyebrow: 'Giòn da mềm thịt',
+    craving: 'Phi lê cá áp chảo vàng ruộm rưới sốt bơ chanh thì là thơm mát không ngấy.',
+    minutes: 20,
+    kcal: 310,
+    tags: ['cá', 'eat-clean']
+  },
+  {
+    id: 'trung-cuon-rau-cu',
+    name: 'Trứng cuộn rau củ',
+    eyebrow: '10 phút gọn nhẹ',
+    craving: 'Lớp trứng vàng ươm cuộn cà rốt hành lá rực rỡ, mềm mịn dễ ăn mọi lứa tuổi.',
+    minutes: 10,
+    kcal: 230,
+    tags: ['trứng', 'nhanh', 'eat-clean']
+  }
 ];
 
 const QUICK_MOODS = [
@@ -46,6 +120,12 @@ const QUICK_MOODS = [
     sub: 'Nhờ trợ lý chọn theo nhu cầu',
     to: `/assistant?q=${encodeURIComponent('Gợi ý món ngon tiết kiệm dưới 60k cho 1 người')}`
   }
+];
+
+const CRAVING_PROMPTS = [
+  {label: 'Thèm món mặn đưa cơm', q: 'Hôm nay rất đói, gợi ý món mặn đậm đà đưa cơm cho 2 người'},
+  {label: 'Nấu gọn 15 phút', q: 'Mình đang vội, gợi ý món nấu nhanh dưới 15 phút'},
+  {label: 'Canh nóng thanh mát', q: 'Gợi ý món canh nóng thanh mát dễ ăn tối nay'}
 ];
 
 export function Home() {
@@ -101,6 +181,13 @@ export function Home() {
     setRandomRecipe(pool[Math.floor(Math.random() * pool.length)]);
   }
 
+  const featuredList = hasPersonalization
+    ? personalizedTop.map(({recipe, matchReason}) => ({recipe, matchReason}))
+    : featured
+        .map(id => allRecipes.find(r => r.id === id))
+        .filter((r): r is Recipe => !!r)
+        .map(recipe => ({recipe, matchReason: undefined}));
+
   return (
     <div className="home-page home-clarity supper-home">
       <section className="home-intro table-hero" aria-labelledby="hero-title">
@@ -118,8 +205,8 @@ export function Home() {
           </button>
 
           <h1 id="hero-title">Hôm nay ăn gì?</h1>
-          <p className="supper-intro">Một món quen. Một bữa ngon. Một chút thảnh thơi khi về nhà.</p>
-          <p className="supper-instruction">Chọn món bạn thích, xem cách nấu và ghi lại nguyên liệu cần mua.</p>
+          <p className="supper-intro">Một món quen ấm nóng. Một mâm cơm vừa ý. Một chút thảnh thơi khi về nhà.</p>
+          <p className="supper-instruction">Chọn món đánh thức vị giác của bạn, xem cách nấu và lên checklist nguyên liệu trong 1 chạm.</p>
 
           <div className="home-intro-actions">
             <Link className="button primary" to="/recipes">
@@ -188,7 +275,15 @@ export function Home() {
           <div className="supper-dish-note" aria-live="polite" aria-atomic="true">
             <div className="table-dish-copy" key={activeSpotlight.id}>
               <h2>{spotlightRecipe?.name || activeSpotlight.shortTitle}</h2>
-              {spotlightRecipe && <p><Clock3 size={15} aria-hidden="true" /> {spotlightRecipe.minutes} phút <span>cho {spotlightRecipe.servings} người</span></p>}
+              <p className="supper-craving-line">{activeSpotlight.cravingNote}</p>
+              {spotlightRecipe && (
+                <p>
+                  <Clock3 size={15} aria-hidden="true" /> {spotlightRecipe.minutes} phút{' '}
+                  <span>cho {spotlightRecipe.servings} người</span>
+                  <span className="supper-kcal-dot" aria-hidden="true">·</span>
+                  <span>~{activeSpotlight.kcal} kcal</span>
+                </p>
+              )}
             </div>
             <Link to={`/cook?ids=${activeSpotlight.id}`}>Nấu món này <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
@@ -202,43 +297,119 @@ export function Home() {
       </section>
 
       <section className="section home-featured" aria-labelledby="recipes-title">
-        <div className="section-heading">
-          <h2 id="recipes-title">
-            {hasPersonalization
-              ? activePersona
-                ? `Đề xuất chuẩn gu ${activePersona.title}`
-                : 'Đề xuất chuẩn gu của bạn'
-              : 'Món quen dễ bắt đầu'}
-          </h2>
-          <Link className="text-link" to={hasPersonalization ? '/recipes?filter=for-you' : '/recipes'}>
-            Xem tất cả <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
+        <ScrollReveal variant="soft">
+          <div className="section-heading">
+            <h2 id="recipes-title">
+              {hasPersonalization
+                ? activePersona
+                  ? `Đề xuất chuẩn gu ${activePersona.title}`
+                  : 'Đề xuất chuẩn gu của bạn'
+                : 'Món quen dễ bắt đầu'}
+            </h2>
+            <Link className="text-link" to={hasPersonalization ? '/recipes?filter=for-you' : '/recipes'}>
+              Xem tất cả <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </ScrollReveal>
         <LoadState {...recipes} />
         <div className="recipe-grid">
-          {hasPersonalization
-            ? personalizedTop.map(({recipe, matchReason}) => (
-                <RecipeCard key={recipe.id} recipe={recipe} matchReason={matchReason} />
-              ))
-            : featured
-                .map(id => allRecipes.find(r => r.id === id))
-                .filter((r): r is Recipe => !!r)
-                .map(r => <RecipeCard key={r.id} recipe={r} />)}
+          {featuredList.map(({recipe, matchReason}, idx) => (
+            <ScrollReveal key={recipe.id} variant="photo" delay={(idx % 3) * 90}>
+              <RecipeCard recipe={recipe} matchReason={matchReason} />
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="section crave-gallery-section" aria-labelledby="crave-title">
+        <ScrollReveal variant="up">
+          <div className="section-heading crave-gallery-heading">
+            <div>
+              <span className="eyebrow crave-eyebrow">
+                <Flame size={14} aria-hidden="true" />
+                <span>HƯƠNG VỊ KHIẾN BỤNG CỒN CÀO</span>
+              </span>
+              <h2 id="crave-title">Chạm vào món làm bạn thèm nhất hôm nay</h2>
+              <p className="crave-sub">Ảnh món vừa ra lò từ gian bếp Bữa Nhà — chạm để xem cách nấu và danh sách đi chợ trong 1 giây.</p>
+            </div>
+            <Link className="text-link" to="/recipes">
+              Khám phá kho 60 món <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </ScrollReveal>
+
+        <div className="crave-bento-grid">
+          {CRAVE_GALLERY_DISHES.map((dish, idx) => (
+            <ScrollReveal
+              key={dish.id}
+              variant="photo"
+              delay={idx * 90}
+              className={`crave-slot crave-slot-${idx}`}
+            >
+              <Link
+                to={`/cook?ids=${dish.id}`}
+                className="crave-card"
+                onClick={() => recordTasteSignal(dish.tags, 'view', dish.id)}
+              >
+                <div className="crave-card-media">
+                  <RecipeVisual recipe={{id: dish.id, name: dish.name}} decorative />
+                  <div className="crave-card-scrim" aria-hidden="true" />
+                </div>
+                <span className="crave-card-meta">
+                  <Clock3 size={12} aria-hidden="true" /> {dish.minutes}p · ~{dish.kcal} kcal
+                </span>
+                <div className="crave-card-content">
+                  <span className="crave-card-eyebrow">{dish.eyebrow}</span>
+                  <h3>{dish.name}</h3>
+                  <p>{dish.craving}</p>
+                </div>
+              </Link>
+            </ScrollReveal>
+          ))}
         </div>
       </section>
 
       <section className="quick-moods-section" aria-labelledby="moods-title">
-        <div className="section-heading"><h2 id="moods-title">Chọn theo bữa của bạn</h2></div>
+        <ScrollReveal variant="soft">
+          <div className="section-heading"><h2 id="moods-title">Chọn theo bữa của bạn</h2></div>
+        </ScrollReveal>
         <div className="quick-moods-grid">
-          {QUICK_MOODS.map(({icon: Icon, title, sub, to}) => (
-            <Link key={title} to={to} className="mood-card">
-              <span className="mood-icon" aria-hidden="true"><Icon size={22} /></span>
-              <div className="mood-copy"><strong>{title}</strong><small>{sub}</small></div>
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+          {QUICK_MOODS.map(({icon: Icon, title, sub, to}, idx) => (
+            <ScrollReveal key={title} variant="up" delay={idx * 75}>
+              <Link to={to} className="mood-card">
+                <span className="mood-icon" aria-hidden="true"><Icon size={22} /></span>
+                <div className="mood-copy"><strong>{title}</strong><small>{sub}</small></div>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </section>
+
+      <ScrollReveal variant="up">
+        <section className="crave-ai-strip" aria-labelledby="crave-ai-title">
+          <div className="crave-ai-copy">
+            <span className="crave-ai-kicker">
+              <Sparkles size={14} aria-hidden="true" />
+              <span>Trợ lý AI hiểu đúng cơn thèm</span>
+            </span>
+            <h2 id="crave-ai-title">Đang đói mà chưa nghĩ ra món? Nói ngay cơn thèm của bạn</h2>
+            <p>AI sẽ gợi ý món vừa túi tiền, đúng khẩu vị và tự trừ gia vị có sẵn trong bếp.</p>
+          </div>
+          <div className="crave-ai-chips">
+            {CRAVING_PROMPTS.map(item => (
+              <Link
+                key={item.label}
+                to={`/assistant?q=${encodeURIComponent(item.q)}`}
+                className="crave-ai-chip"
+              >
+                <span>{item.label}</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      </ScrollReveal>
 
       <details className="home-picker-disclosure">
         <summary><Dices size={20} aria-hidden="true" /><span>Chọn ngẫu nhiên hoặc rủ đồng nghiệp</span></summary>

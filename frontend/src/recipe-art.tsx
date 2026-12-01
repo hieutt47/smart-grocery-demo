@@ -3,7 +3,7 @@ import {RECIPE_PHOTOS} from './recipe-photos';
 
 export function RecipePhotoCredit({recipeId}: {recipeId: string}) {
   const photo = Object.hasOwn(RECIPE_PHOTOS, recipeId) ? RECIPE_PHOTOS[recipeId] : undefined;
-  if (!photo) return null;
+  if (!photo || photo.isStudio) return null;
   return (
     <p className="recipe-photo-credit">
       Ảnh: <a href={photo.attributionUrl || photo.source}>{photo.author}</a>
