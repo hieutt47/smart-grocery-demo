@@ -116,7 +116,7 @@ function App() {
       )}
 
       {/* Main Content Area */}
-      <main id="main" className="container">
+      <main id="main" className={location.pathname === '/' ? 'container container-home-bleed' : 'container'}>
         {store.expired ? (
           <div className="empty-state">
             <span className="empty-icon">

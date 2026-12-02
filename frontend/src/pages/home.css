@@ -1,103 +1,165 @@
 .supper-home {
-  --table-cream: #faf7f2;
-  --table-green: #0f3d2e;
-  --table-green-action: #15803d;
-  --table-oat: #f3ede2;
-  --crave-amber: #c2592b;
+  --ivory: #fffdf8;
+  --ink-emerald: #124030;
+  --emerald-band: #195a42;
+  --sage-panel: #dff1e5;
+  --tomato-coral: #e65527;
+  --zesty-lime: #ddf670;
+  --apricot-band: #fdf0e1;
   --editorial-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  background: var(--ivory);
+}
+
+.supper-section-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+.editorial-kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tomato-coral);
+}
+
+.editorial-pill-link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-emerald);
+  background: #ffffff;
+  color: var(--ink-emerald);
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.editorial-pill-link:hover {
+  text-decoration: none;
+  background: var(--zesty-lime);
+  transform: translate(-1px, -2px);
+  box-shadow: 3px 3px 0 var(--ink-emerald);
 }
 
 /* ==========================================================================
-   ACT 1: Bright Sunlit Editorial Hero & 3D Fanned Photo Card Deck
+   ACT 1: Full-Bleed Split Editorial Poster Hero
    ========================================================================== */
 .supper-home .table-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 24px 44px;
-  padding: 40px 44px 32px;
-  margin-bottom: 22px;
-  border-radius: 32px;
-  background:
-    radial-gradient(circle at 82% 20%, rgba(21, 128, 61, 0.08) 0%, rgba(255, 255, 255, 0) 48%),
-    radial-gradient(circle at 12% 85%, rgba(194, 89, 43, 0.07) 0%, rgba(255, 255, 255, 0) 45%),
-    linear-gradient(135deg, #ffffff 0%, #faf6ee 58%, #eff6f0 100%);
-  border: 1px solid #e6dfd3;
-  box-shadow:
-    0 22px 54px rgba(15, 61, 46, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  color: #1c1917;
-  align-items: center;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  display: block;
+  background: var(--ivory);
+  border-bottom: 1.5px solid var(--ink-emerald);
   overflow: hidden;
 }
 
+.table-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  min-height: 610px;
+  align-items: stretch;
+}
+
 .supper-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
   min-width: 0;
-  padding: 4px 0;
+  padding: 44px 48px 44px max(36px, calc((100vw - 1320px) / 2 + 36px));
+  background:
+    radial-gradient(circle at 12% 14%, rgba(221, 246, 112, 0.28) 0%, transparent 40%),
+    var(--ivory);
 }
 
 .supper-taste {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 38px;
   padding: 6px 15px;
   border-radius: 999px;
-  border: 1px solid #d5e5d8;
-  background: #eaf4ec;
-  color: #0f3d2e;
+  border: 1.5px solid var(--ink-emerald);
+  background: var(--zesty-lime);
+  color: var(--ink-emerald);
   font-size: 12.5px;
-  font-weight: 700;
-  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+  font-weight: 800;
+  transform: rotate(-1.5deg);
+  box-shadow: 3px 3px 0 var(--ink-emerald);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
 .supper-taste:hover {
-  border-color: #15803d;
-  background: #dff0e2;
-  transform: translateY(-1px);
+  transform: rotate(0deg) translateY(-1px);
+  background: #e7fa8b;
+  box-shadow: 4px 4px 0 var(--ink-emerald);
 }
 
 .supper-home .supper-copy h1 {
   font-family: var(--editorial-serif);
-  font-size: clamp(40px, 4.9vw, 66px);
+  font-size: clamp(38px, 4.4vw, 60px);
   font-weight: 700;
   line-height: 1.08;
-  max-width: 11ch;
-  margin: 20px 0 16px;
-  letter-spacing: -0.02em;
-  color: #0f3d2e;
-  text-wrap: balance;
+  max-width: none;
+  margin: 22px 0 20px;
+  letter-spacing: -0.025em;
+  color: var(--ink-emerald);
+}
+
+.hero-title-main,
+.hero-italic-line {
+  display: block;
+}
+
+.hero-italic-line {
+  margin-top: 6px;
 }
 
 .hero-editorial-italic {
-  display: block;
-  margin-top: 6px;
+  position: relative;
+  display: inline-block;
   font-family: var(--editorial-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: 0.56em;
-  letter-spacing: 0;
-  color: #c2592b;
+  font-size: 0.62em;
+  letter-spacing: -0.01em;
+  color: var(--tomato-coral);
+  padding-bottom: 10px;
+}
+
+.hero-coral-underline {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 13px;
+  color: var(--tomato-coral);
+  pointer-events: none;
 }
 
 .supper-intro {
-  max-width: 34ch;
+  max-width: 36ch;
   font-size: 17px;
-  line-height: 1.58;
+  line-height: 1.55;
   margin-bottom: 8px;
-  color: #292524;
-  font-weight: 500;
+  color: #1c1917;
+  font-weight: 600;
 }
 
 .supper-instruction {
-  max-width: 42ch;
+  max-width: 44ch;
   color: #57534e;
   font-size: 13.5px;
-  line-height: 1.65;
+  line-height: 1.62;
   margin-bottom: 24px;
 }
 
 .table-hero .home-intro-actions {
+  display: flex;
   flex-direction: row;
   align-items: center;
   flex-wrap: wrap;
@@ -105,43 +167,70 @@
 }
 
 .table-hero .button.primary {
-  background: #0f3d2e;
+  background: var(--tomato-coral);
   color: #ffffff;
+  border: 1.5px solid var(--ink-emerald);
   border-radius: 999px;
-  padding: 0 24px;
-  box-shadow: 0 12px 26px rgba(15, 61, 46, 0.22);
+  padding: 0 26px;
+  min-height: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--ink-emerald);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
 .table-hero .button.primary:hover:not(:disabled) {
-  background: #14503c;
+  background: #d94a1c;
   color: #ffffff;
   transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--ink-emerald);
+}
+
+.table-hero .button.primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink-emerald);
 }
 
 .supper-secondary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 48px;
+  min-height: 50px;
   padding: 0 18px;
   border-radius: 999px;
   background: #ffffff;
-  border: 1px solid #ded5c6;
-  color: #0f3d2e;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(24, 18, 12, 0.04);
-  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+  border: 1.5px solid var(--ink-emerald);
+  color: var(--ink-emerald);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
 .supper-secondary:hover {
-  border-color: #c2592b;
-  background: #fffcf7;
-  color: #c2592b;
-  transform: translateY(-1px);
+  background: var(--sage-panel);
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 var(--ink-emerald);
 }
 
-/* Segmented Dish Switcher inside Hero Left Column */
+.hero-proof-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #36594b;
+}
+
+.hero-proof-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tomato-coral);
+  display: inline-block;
+}
+
 .supper-switcher {
   display: inline-flex;
   align-items: center;
@@ -150,8 +239,8 @@
   margin-top: 22px;
   padding: 5px;
   border-radius: 999px;
-  background: rgba(243, 237, 226, 0.85);
-  border: 1px solid #e4dccd;
+  background: #f2ece0;
+  border: 1.5px solid rgba(18, 64, 48, 0.16);
 }
 
 .supper-switcher button {
@@ -162,9 +251,9 @@
   padding: 8px 15px;
   min-height: 38px;
   border-radius: 999px;
-  color: #44403c;
+  color: #384942;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   isolation: isolate;
   transition: color 180ms ease;
 }
@@ -173,8 +262,8 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: #0f3d2e;
-  box-shadow: 0 4px 12px rgba(15, 61, 46, 0.2);
+  background: var(--ink-emerald);
+  box-shadow: 0 3px 10px rgba(18, 64, 48, 0.22);
   z-index: -1;
 }
 
@@ -184,182 +273,239 @@
 }
 
 .supper-switcher button[aria-pressed='true'] {
-  color: #ffffff;
+  color: var(--zesty-lime);
 }
 
 .supper-switcher button:hover:not([aria-pressed='true']) {
-  color: #0f3d2e;
+  color: var(--ink-emerald);
 }
 
-/* 3D Fanned Portrait Card Deck */
+/* Right Half: Full-Bleed Fresh Botanical Sage Panel */
 .table-experience {
+  position: relative;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  padding: 36px max(36px, calc((100vw - 1320px) / 2 + 36px)) 28px 40px;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(221, 246, 112, 0.35) 0%, transparent 45%),
+    var(--sage-panel);
+  border-left: 1.5px solid var(--ink-emerald);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-sage-arch {
+  position: absolute;
+  width: 78%;
+  max-width: 480px;
+  height: 82%;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 260px 260px 36px 36px;
+  background: rgba(255, 253, 248, 0.58);
+  border: 1.5px solid rgba(18, 64, 48, 0.14);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-culinary-seal {
+  position: absolute;
+  top: 24px;
+  left: 26px;
+  width: 102px;
+  height: 102px;
+  z-index: 4;
+  pointer-events: none;
+  animation: seal-spin 28s linear infinite;
+}
+
+.seal-ring-outer {
+  fill: var(--zesty-lime);
+  stroke: var(--ink-emerald);
+  stroke-width: 2;
+}
+
+.seal-ring-text {
+  font-size: 9.2px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  fill: var(--ink-emerald);
+  text-transform: uppercase;
+}
+
+.seal-ring-star {
+  fill: var(--tomato-coral);
+}
+
+@keyframes seal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.table-stage-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 530px;
+  margin-inline: auto;
+}
+
+.hero-dish-sticker {
+  position: absolute;
+  top: 8px;
+  right: 22px;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--tomato-coral);
+  color: #ffffff;
+  border: 1.5px solid var(--ink-emerald);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--ink-emerald);
+  pointer-events: none;
 }
 
 .table-stage {
   position: relative;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.24;
-  max-width: 560px;
+  aspect-ratio: 1.26;
   margin-inline: auto;
   isolation: isolate;
   overflow: hidden;
   touch-action: pan-y;
 }
 
-.table-setting {
-  position: absolute;
-  width: 72%;
-  aspect-ratio: 1;
-  left: 14%;
-  top: 8%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(21, 128, 61, 0.12) 0%,
-    rgba(194, 89, 43, 0.08) 52%,
-    rgba(255, 255, 255, 0) 74%
-  );
-  z-index: -1;
-}
-
 .table-dish {
   position: absolute;
   width: 56%;
-  aspect-ratio: 4 / 4.35;
+  aspect-ratio: 4 / 4.25;
   left: 22%;
-  top: 5%;
-  border-radius: 26px;
-  padding: 8px;
+  top: 4%;
+  border-radius: 24px;
+  padding: 7px;
   background: #ffffff;
-  border: 1px solid #e9e2d5;
-  box-shadow:
-    0 24px 54px rgba(15, 61, 46, 0.14),
-    0 6px 16px rgba(44, 38, 30, 0.08);
+  border: 2px solid var(--ink-emerald);
+  box-shadow: 7px 7px 0 rgba(18, 64, 48, 0.16);
   will-change: transform;
   transition:
-    transform 620ms cubic-bezier(0.22, 0.85, 0.24, 1),
+    transform 600ms cubic-bezier(0.22, 0.85, 0.24, 1),
     opacity 420ms ease,
     box-shadow 300ms ease,
     filter 350ms ease;
 }
 
 .table-dish .recipe-art-wrap {
-  border-radius: 19px;
+  border-radius: 17px;
 }
 
 .table-dish-center {
   transform: translateX(0) translateY(0) rotate(0deg) scale(1);
   z-index: 3;
   opacity: 1;
-  filter: saturate(1.04);
+  box-shadow: 9px 10px 0 rgba(18, 64, 48, 0.22);
 }
 
 .table-dish-previous {
-  transform: translateX(-34%) translateY(7%) rotate(-7.5deg) scale(0.84);
+  transform: translateX(-34%) translateY(8%) rotate(-8deg) scale(0.83);
   z-index: 1;
-  opacity: 0.84;
-  filter: saturate(0.88);
+  opacity: 0.88;
+  filter: saturate(0.9);
 }
 
 .table-dish-next {
-  transform: translateX(34%) translateY(7%) rotate(7.5deg) scale(0.84);
+  transform: translateX(34%) translateY(8%) rotate(8deg) scale(0.83);
   z-index: 1;
-  opacity: 0.84;
-  filter: saturate(0.88);
+  opacity: 0.88;
+  filter: saturate(0.9);
 }
 
 .table-dish:hover {
-  box-shadow:
-    0 28px 60px rgba(15, 61, 46, 0.18),
-    0 8px 20px rgba(44, 38, 30, 0.1);
+  box-shadow: 11px 12px 0 rgba(18, 64, 48, 0.28);
 }
 
 .table-dish:focus-visible {
-  outline: 3px solid #15803d;
+  outline: 3px solid var(--tomato-coral);
   outline-offset: 2px;
 }
 
-.table-navigation {
+/* Neo-Editorial Floating Recipe Card */
+.supper-dish-note {
   position: relative;
   z-index: 6;
+  width: 100%;
+  max-width: 440px;
+  margin-top: -42px;
+  text-align: center;
+  padding: 16px 22px 18px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.5px solid var(--ink-emerald);
+  box-shadow: 6px 6px 0 var(--ink-emerald);
+}
+
+.table-navigation {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-top: -54px;
+  gap: 12px;
   margin-bottom: 10px;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(15, 61, 46, 0.1);
-  box-shadow: 0 8px 20px rgba(15, 61, 46, 0.09);
+  background: var(--zesty-lime);
+  border: 1.5px solid var(--ink-emerald);
 }
 
 .table-navigation > span {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #57534e;
-  letter-spacing: 0.03em;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-emerald);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .table-arrow {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: #f3ede2;
-  color: #0f3d2e;
+  background: #ffffff;
+  border: 1px solid var(--ink-emerald);
+  color: var(--ink-emerald);
   transition: transform 180ms ease, background 180ms ease, color 180ms ease;
 }
 
 .table-arrow:hover {
   transform: scale(1.08);
-  background: #0f3d2e;
+  background: var(--ink-emerald);
   color: #ffffff;
-}
-
-.table-arrow:active {
-  transform: scale(0.95);
-}
-
-/* Floating Frosted-Glass Recipe Overlay Card */
-.supper-dish-note {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  max-width: 440px;
-  text-align: center;
-  padding: 18px 22px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(15, 61, 46, 0.1);
-  box-shadow:
-    0 20px 44px rgba(15, 61, 46, 0.1),
-    0 4px 12px rgba(44, 38, 30, 0.04);
 }
 
 .supper-dish-note h2 {
   font-family: var(--editorial-serif);
-  color: #0f3d2e;
+  color: var(--ink-emerald);
   font-size: 25px;
   font-weight: 700;
-  line-height: 1.24;
+  line-height: 1.2;
   margin: 0 0 4px;
 }
 
 .supper-craving-line {
   font-size: 13px;
-  color: #c2592b !important;
-  font-weight: 600;
+  color: var(--tomato-coral) !important;
+  font-weight: 700;
   margin: 0 0 6px !important;
   justify-content: center;
 }
@@ -376,7 +522,7 @@
   gap: 7px;
   font-size: 13px;
   margin: 0;
-  color: #57534e;
+  color: #4b5563;
 }
 
 .supper-dish-note > a {
@@ -387,22 +533,23 @@
   margin-top: 12px;
   padding: 0 20px;
   border-radius: 999px;
-  background: #0f3d2e;
+  background: var(--ink-emerald);
+  border: 1.5px solid var(--ink-emerald);
   font-size: 13px;
   font-weight: 700;
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(15, 61, 46, 0.18);
   transition: background 180ms ease, transform 180ms ease;
 }
 
 .supper-dish-note > a:hover {
-  background: #c2592b;
+  background: var(--tomato-coral);
+  border-color: var(--tomato-coral);
   transform: translateY(-1px);
 }
 
 .table-dish-copy {
   animation: table-copy-arrive 360ms ease both;
-  min-height: 76px;
+  min-height: 74px;
 }
 
 @keyframes table-copy-arrive {
@@ -417,45 +564,41 @@
 }
 
 .supper-credits {
-  grid-column: 1 / -1;
+  width: 100%;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0 20px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(15, 61, 46, 0.08);
+  gap: 2px 16px;
+  margin-top: 16px;
   opacity: 0.78;
 }
 
 .supper-credits .recipe-photo-credit,
 .supper-credits .recipe-photo-credit a {
-  max-width: 34ch;
-  font-size: 11px;
-  color: #6f6863;
+  max-width: 32ch;
+  font-size: 10.5px;
+  color: #36594b;
 }
 
 /* ==========================================================================
-   ACT 2: Sunlit Editorial Marquee Ribbon
+   ACT 2: Full-Bleed Vivid Emerald Marquee Ribbon
    ========================================================================== */
 .editorial-marquee {
   position: relative;
   overflow: hidden;
-  margin: 0 0 44px;
-  padding: 12px 0;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid #e6dfd3;
-  box-shadow: 0 4px 16px rgba(44, 38, 30, 0.03);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  width: 100%;
+  margin: 0 0 54px;
+  padding: 13px 0;
+  background: var(--emerald-band);
+  border-bottom: 1.5px solid var(--ink-emerald);
 }
 
 .editorial-marquee-track {
   display: flex;
   align-items: center;
   width: max-content;
-  gap: 28px;
-  animation: marquee-glide 32s linear infinite;
+  gap: 30px;
+  animation: marquee-glide 34s linear infinite;
 }
 
 .editorial-marquee:hover .editorial-marquee-track {
@@ -465,19 +608,19 @@
 .editorial-marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   font-size: 13px;
-  font-weight: 600;
-  color: #0f3d2e;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fffdf8;
   white-space: nowrap;
 }
 
-.editorial-marquee-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #c2592b;
-  flex-shrink: 0;
+.editorial-marquee-star {
+  color: var(--zesty-lime);
+  font-size: 15px;
+  line-height: 1;
 }
 
 @keyframes marquee-glide {
@@ -485,43 +628,101 @@
     transform: translateX(0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translateX(-33.333%);
   }
 }
 
 /* ==========================================================================
-   ACT 3: Asymmetric Bright Magazine Masonry Bento Gallery
+   ACT 3: Featured Recipes Neo-Editorial Elevation
    ========================================================================== */
-.crave-gallery-section {
-  margin: 12px 0 60px;
-}
-
-.crave-gallery-heading {
-  align-items: flex-end;
-  margin-bottom: 24px;
-}
-
-.crave-eyebrow {
-  color: var(--crave-amber);
-  letter-spacing: 0.12em;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
+.supper-home .home-featured {
+  margin: 0 0 58px;
 }
 
 .supper-home .section-heading h2 {
   font-family: var(--editorial-serif);
   font-weight: 700;
-  letter-spacing: -0.015em;
-  color: #0f3d2e;
+  letter-spacing: -0.02em;
+  color: var(--ink-emerald);
   max-width: 28ch;
   text-wrap: balance;
 }
 
+.supper-home .home-featured .recipe-card {
+  border-radius: 22px;
+  border: 1.5px solid #dfd7c8;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(18, 64, 48, 0.04);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.supper-home .home-featured .recipe-card:hover {
+  transform: translate(-3px, -5px);
+  border-color: var(--ink-emerald);
+  box-shadow: 5px 5px 0 var(--ink-emerald);
+}
+
+.supper-home .home-featured .recipe-art {
+  height: 236px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.supper-home .home-featured .recipe-art-wrap {
+  border-radius: 18px;
+}
+
+.supper-home .home-featured .recipe-art img {
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.supper-home .home-featured .recipe-card:hover .recipe-art img {
+  transform: scale(1.06);
+}
+
+.supper-home .home-featured .recipe-card h3 {
+  font-family: var(--editorial-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-emerald);
+}
+
+/* ==========================================================================
+   ACT 4: Full-Bleed Sunlit Apricot Bento Band
+   ========================================================================== */
+.crave-gallery-band {
+  width: 100%;
+  padding: 58px 0 64px;
+  margin-bottom: 58px;
+  background:
+    radial-gradient(circle at 86% 14%, rgba(230, 85, 39, 0.09) 0%, transparent 45%),
+    var(--apricot-band);
+  border-top: 1.5px solid rgba(18, 64, 48, 0.14);
+  border-bottom: 1.5px solid rgba(18, 64, 48, 0.14);
+}
+
+.crave-gallery-section {
+  margin: 0;
+}
+
+.crave-gallery-heading {
+  align-items: flex-end;
+  margin-bottom: 26px;
+}
+
+.crave-eyebrow {
+  color: var(--tomato-coral);
+  letter-spacing: 0.13em;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
 .crave-sub {
   margin-top: 6px;
-  font-size: 14px;
-  color: var(--muted);
+  font-size: 14.5px;
+  color: #4b463f;
   max-width: 56ch;
   line-height: 1.55;
 }
@@ -573,14 +774,15 @@
   border-radius: 24px;
   overflow: hidden;
   background: #f3ede2;
-  border: 1px solid rgba(15, 61, 46, 0.08);
-  box-shadow: 0 14px 34px rgba(24, 18, 12, 0.08);
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+  border: 1.5px solid rgba(18, 64, 48, 0.22);
+  box-shadow: 0 14px 30px rgba(18, 64, 48, 0.08);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease;
 }
 
 .crave-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 24px 48px rgba(15, 61, 46, 0.14);
+  transform: translate(-3px, -5px);
+  border-color: var(--ink-emerald);
+  box-shadow: 6px 6px 0 var(--ink-emerald);
 }
 
 .crave-card-media {
@@ -607,7 +809,6 @@
   transform: scale(1.06);
 }
 
-/* Keep top 58% of the photo bright and appetizing */
 .crave-card-scrim {
   position: absolute;
   inset: 0;
@@ -630,12 +831,12 @@
   gap: 5px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 252, 246, 0.94);
-  backdrop-filter: blur(8px);
-  color: #0f3d2e;
+  background: var(--zesty-lime);
+  border: 1.5px solid var(--ink-emerald);
+  color: var(--ink-emerald);
   font-size: 11.5px;
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--ink-emerald);
 }
 
 .crave-card-content {
@@ -648,19 +849,19 @@
 .crave-card-eyebrow {
   display: inline-block;
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #fbd8b4;
+  color: var(--zesty-lime);
   margin-bottom: 4px;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.48);
 }
 
 .crave-card-content h3 {
   font-family: var(--editorial-serif);
   color: #ffffff;
   font-size: clamp(21px, 2.1vw, 26px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.22;
   margin: 0 0 6px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
@@ -680,9 +881,9 @@
   align-items: center;
   gap: 6px;
   margin-top: 10px;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(6px);
   font-size: 12px;
   font-weight: 700;
@@ -691,99 +892,115 @@
 }
 
 .crave-card:hover .crave-card-action {
-  background: #c2592b;
+  background: var(--tomato-coral);
   transform: translateX(3px);
 }
 
 /* ==========================================================================
-   ACT 4: Featured Recipes Bright Gallery Elevation
+   ACT 5: Color-Blocked Quick Mood Tiles & Bold Neo-Editorial AI Strip
    ========================================================================== */
-.supper-home .home-featured {
-  margin: 0 0 56px;
+.supper-home .quick-moods-section {
+  margin-bottom: 44px;
 }
 
-.supper-home .home-featured .recipe-card {
+.supper-home .quick-moods-grid .mood-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  background: #e7f5ec;
+  border: 1.5px solid rgba(18, 64, 48, 0.24);
   border-radius: 22px;
-  border: 1px solid #eae2d6;
-  background: #ffffff;
-  box-shadow: 0 8px 24px rgba(24, 18, 12, 0.04);
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, border-color 260ms ease;
-}
-
-.supper-home .home-featured .recipe-card:hover {
-  transform: translateY(-6px);
-  border-color: #d6cbb8;
-  box-shadow: 0 20px 40px rgba(15, 61, 46, 0.09);
-}
-
-.supper-home .home-featured .recipe-art {
-  height: 236px;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.supper-home .home-featured .recipe-art-wrap {
-  border-radius: 20px;
-}
-
-.supper-home .home-featured .recipe-art img {
-  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.supper-home .home-featured .recipe-card:hover .recipe-art img {
-  transform: scale(1.05);
-}
-
-.supper-home .home-featured .recipe-card h3 {
-  font-family: var(--editorial-serif);
-  font-size: 19px;
-  font-weight: 700;
-  color: #0f3d2e;
-}
-
-/* ==========================================================================
-   ACT 5: Pastel Quick Moods & Sunlit Botanical AI Strip
-   ========================================================================== */
-.supper-home .mood-card {
-  background: #ffffff;
-  border: 1px solid #eae2d4;
-  border-radius: 20px;
-  padding: 16px 18px;
+  padding: 20px;
   height: 100%;
-  box-shadow: 0 6px 18px rgba(32, 24, 16, 0.03);
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  box-shadow: 0 6px 16px rgba(18, 64, 48, 0.04);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
-.supper-home .mood-card:hover {
-  transform: translateY(-3px);
-  border-color: #15803d;
-  background: #fffcf7;
-  box-shadow: 0 14px 28px rgba(15, 61, 46, 0.08);
+.supper-home .quick-moods-grid .mood-card.mood-card-1 {
+  background: #fff1da;
+}
+
+.supper-home .quick-moods-grid .mood-card.mood-card-2 {
+  background: #e4f4f2;
+}
+
+.supper-home .quick-moods-grid .mood-card.mood-card-3 {
+  background: #fdece5;
+}
+
+.supper-home .quick-moods-grid .mood-card:hover {
+  transform: translate(-3px, -4px);
+  border-color: var(--ink-emerald);
+  box-shadow: 5px 5px 0 var(--ink-emerald);
+}
+
+.supper-home .quick-moods-grid .mood-card.mood-card-0:hover {
+  background: #dcf0e3;
+}
+
+.supper-home .quick-moods-grid .mood-card.mood-card-1:hover {
+  background: #ffe8c7;
+}
+
+.supper-home .quick-moods-grid .mood-card.mood-card-2:hover {
+  background: #d6edea;
+}
+
+.supper-home .quick-moods-grid .mood-card.mood-card-3:hover {
+  background: #fbdcd0;
+}
+
+.mood-num {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-family: var(--editorial-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(18, 64, 48, 0.16);
+}
+
+.mood-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .supper-home .mood-icon {
   width: 44px;
   height: 44px;
-  border-radius: 13px;
-  background: #eaf5ec;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid rgba(18, 64, 48, 0.18);
   display: grid;
   place-items: center;
-  color: #0f3d2e;
+  color: var(--ink-emerald);
 }
 
-.supper-home .mood-card-1 .mood-icon {
-  background: #fef3e2;
-  color: #b45309;
+.mood-arrow {
+  color: var(--ink-emerald);
+  opacity: 0.65;
+  transition: transform 180ms ease, opacity 180ms ease;
 }
 
-.supper-home .mood-card-2 .mood-icon {
-  background: #e6f5f0;
-  color: #0f766e;
+.supper-home .mood-card:hover .mood-arrow {
+  transform: translateX(3px);
+  opacity: 1;
 }
 
-.supper-home .mood-card-3 .mood-icon {
-  background: #fceee6;
-  color: #c2592b;
+.supper-home .mood-copy strong {
+  display: block;
+  color: var(--ink-emerald);
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.supper-home .mood-copy small {
+  color: #4b5563;
 }
 
 .crave-ai-strip {
@@ -791,15 +1008,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 30px 34px;
-  margin: 34px 0 40px;
+  padding: 32px 36px;
+  margin: 28px 0 42px;
   border-radius: 26px;
   background:
-    radial-gradient(circle at 90% 15%, rgba(21, 128, 61, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 12% 85%, rgba(194, 89, 43, 0.09) 0%, transparent 45%),
-    linear-gradient(135deg, #eff7f1 0%, #faf7f0 58%, #fdf2e9 100%);
-  border: 1px solid #dae7dd;
-  box-shadow: 0 18px 40px rgba(15, 61, 46, 0.06);
+    radial-gradient(circle at 90% 15%, rgba(221, 246, 112, 0.35) 0%, transparent 45%),
+    linear-gradient(135deg, #fff4de 0%, #e8f6ec 100%);
+  border: 2px solid var(--ink-emerald);
+  box-shadow: 7px 7px 0 var(--ink-emerald);
   flex-wrap: wrap;
 }
 
@@ -812,26 +1028,30 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--zesty-lime);
+  border: 1.5px solid var(--ink-emerald);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #c2592b;
-  margin-bottom: 8px;
+  color: var(--ink-emerald);
+  margin-bottom: 10px;
 }
 
 .crave-ai-copy h2 {
   font-family: var(--editorial-serif);
-  font-size: clamp(22px, 2.4vw, 28px);
+  font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 700;
-  line-height: 1.28;
-  color: #0f3d2e;
+  line-height: 1.26;
+  color: var(--ink-emerald);
   margin: 0 0 8px;
 }
 
 .crave-ai-copy p {
-  font-size: 13.5px;
-  color: #4e5a53;
+  font-size: 14px;
+  color: #36453f;
   margin: 0;
 }
 
@@ -849,39 +1069,52 @@
   padding: 9px 17px;
   border-radius: 999px;
   background: #ffffff;
-  border: 1px solid #d5e2d8;
-  color: #0f3d2e;
+  border: 1.5px solid var(--ink-emerald);
+  color: var(--ink-emerald);
   font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(15, 61, 46, 0.05);
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 rgba(18, 64, 48, 0.18);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
 .crave-ai-chip:hover {
-  transform: translateY(-2px);
-  border-color: #0f3d2e;
-  background: #0f3d2e;
+  transform: translate(-2px, -2px);
+  background: var(--tomato-coral);
   color: #ffffff;
+  box-shadow: 4px 4px 0 var(--ink-emerald);
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints (1100px / 680px / 360px Zero Horizontal Overflow)
    ========================================================================== */
 @media (min-width: 681px) and (max-width: 1100px) {
-  .supper-home .table-hero {
+  .supper-section-inner {
+    padding: 0 28px;
+  }
+  .table-hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 32px 28px 26px;
+    min-height: 0;
+  }
+  .supper-copy {
+    padding: 34px 28px 28px;
   }
   .supper-home .supper-copy h1 {
-    font-size: 46px;
+    font-size: 48px;
     max-width: none;
   }
-  .supper-intro {
-    font-size: 16.5px;
+  .table-experience {
+    padding: 36px 28px 26px;
+    border-left: none;
+    border-top: 1.5px solid var(--ink-emerald);
   }
-  .table-stage {
+  .table-stage-wrap {
     max-width: 480px;
+  }
+  .hero-culinary-seal {
+    width: 88px;
+    height: 88px;
+    top: 18px;
+    left: 20px;
   }
   .crave-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -900,75 +1133,92 @@
 }
 
 @media (max-width: 680px) {
-  .supper-home .table-hero {
+  .supper-section-inner {
+    padding: 0 18px;
+  }
+  .table-hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    padding: 24px 18px 22px;
-    gap: 16px;
-    margin-bottom: 18px;
-    border-radius: 24px;
+    min-height: 0;
   }
   .supper-copy {
-    padding: 0;
+    padding: 24px 18px 22px;
   }
   .supper-home .supper-copy h1 {
-    font-size: 34px;
-    line-height: 1.16;
+    font-size: 36px;
+    line-height: 1.12;
     max-width: none;
-    margin: 12px 0 12px;
+    margin: 14px 0 16px;
   }
   .supper-intro {
     font-size: 15.5px;
     margin-bottom: 10px;
   }
-  .supper-instruction {
+  .supper-instruction,
+  .hero-proof-row {
     display: none;
   }
   .table-hero .home-intro-actions {
-    flex-direction: row;
-    align-items: center;
     gap: 8px 10px;
+  }
+  .table-hero .button.primary {
+    min-height: 46px;
+    padding: 0 20px;
   }
   .supper-secondary {
     font-size: 12px;
     padding: 0 12px;
-    min-height: 44px;
+    min-height: 46px;
   }
   .supper-switcher {
     width: 100%;
     justify-content: space-between;
-    margin-top: 16px;
+    margin-top: 18px;
   }
   .supper-switcher button {
     flex: 1 1 auto;
     font-size: 11.5px;
-    padding: 7px 10px;
+    padding: 7px 8px;
     min-height: 36px;
   }
+  .table-experience {
+    padding: 28px 18px 22px;
+    border-left: none;
+    border-top: 1.5px solid var(--ink-emerald);
+  }
+  .hero-culinary-seal {
+    width: 72px;
+    height: 72px;
+    top: 12px;
+    left: 12px;
+  }
+  .hero-dish-sticker {
+    top: 4px;
+    right: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+  }
   .table-stage {
-    aspect-ratio: 1.2;
-    max-width: none;
+    aspect-ratio: 1.22;
   }
   .table-dish {
     width: 58%;
     left: 21%;
-    top: 4%;
-    border-radius: 22px;
-    padding: 6px;
+    top: 5%;
+    border-radius: 20px;
+    padding: 5px;
   }
   .table-dish .recipe-art-wrap {
-    border-radius: 16px;
+    border-radius: 15px;
   }
   .table-dish-previous {
-    transform: translateX(-28%) translateY(6%) rotate(-7deg) scale(0.84);
+    transform: translateX(-28%) translateY(7%) rotate(-7deg) scale(0.83);
   }
   .table-dish-next {
-    transform: translateX(28%) translateY(6%) rotate(7deg) scale(0.84);
-  }
-  .table-navigation {
-    margin-top: -36px;
+    transform: translateX(28%) translateY(7%) rotate(7deg) scale(0.83);
   }
   .supper-dish-note {
-    padding: 16px 16px;
+    margin-top: -30px;
+    padding: 14px 16px 16px;
     text-align: left;
   }
   .supper-dish-note h2 {
@@ -979,7 +1229,7 @@
     justify-content: flex-start;
   }
   .table-dish-copy {
-    min-height: 70px;
+    min-height: 68px;
   }
   .supper-credits {
     justify-content: flex-start;
@@ -989,10 +1239,11 @@
     margin: 2px 0;
   }
   .editorial-marquee {
-    margin-bottom: 26px;
+    margin-bottom: 30px;
   }
-  .crave-gallery-section {
-    margin: 16px 0 36px;
+  .crave-gallery-band {
+    padding: 32px 0 38px;
+    margin-bottom: 34px;
   }
   .crave-bento-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1014,7 +1265,8 @@
   }
   .crave-ai-strip {
     padding: 22px 18px;
-    margin: 20px 0 28px;
+    margin: 22px 0 28px;
+    box-shadow: 5px 5px 0 var(--ink-emerald);
   }
 }
 
@@ -1024,11 +1276,13 @@
   .crave-card,
   .crave-card-media img,
   .supper-home .home-featured .recipe-card,
-  .supper-home .home-featured .recipe-art img {
+  .supper-home .home-featured .recipe-art img,
+  .supper-home .mood-card {
     transition: none !important;
   }
   .table-dish-copy,
-  .editorial-marquee-track {
+  .editorial-marquee-track,
+  .hero-culinary-seal {
     animation: none !important;
   }
 }
