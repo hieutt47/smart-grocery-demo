@@ -13,6 +13,7 @@ import {
   Users,
   UtensilsCrossed
 } from 'lucide-react';
+import {motion, useReducedMotion} from 'motion/react';
 import {Link} from 'react-router-dom';
 import {money, trackEvent} from '../api';
 import {LoadState, RecipeCard} from '../components';
@@ -110,6 +111,15 @@ const CRAVE_GALLERY_DISHES = [
   }
 ];
 
+const EDITORIAL_MARQUEE_ITEMS = [
+  'Cơm nhà 15 phút',
+  'Ít dầu thanh đạm',
+  'Tôm rim bắt cơm',
+  'Canh nóng chiều về',
+  'Checklist đi chợ 1 chạm',
+  'Gợi ý AI theo ngân sách'
+];
+
 const QUICK_MOODS = [
   {icon: UtensilsCrossed, title: 'Ăn trưa ngoài', sub: 'Ý tưởng món và tầm giá', to: '/assistant?mode=lunch'},
   {icon: Clock3, title: 'Nấu trong 20 phút', sub: 'Xem công thức nấu nhanh', to: '/recipes?filter=nhanh'},
@@ -131,6 +141,7 @@ const CRAVING_PROMPTS = [
 export function Home() {
   const recipes = useResource<Recipe[]>('/recipes');
   const {shareItem} = useStore();
+  const reducedMotion = useReducedMotion();
   const [taste, setTaste] = useState<TasteProfile>(getTasteProfile);
   const [spotlightIdx, setSpotlightIdx] = useState(0);
   const [pickerMode, setPickerMode] = useState<'lunch' | 'cook'>('lunch');
@@ -191,7 +202,12 @@ export function Home() {
   return (
     <div className="home-page home-clarity supper-home">
       <section className="home-intro table-hero" aria-labelledby="hero-title">
-        <div className="supper-copy">
+        <motion.div
+          className="supper-copy"
+          initial={reducedMotion ? false : {opacity: 0, y: 18}}
+          animate={{opacity: 1, y: 0}}
+          transition={reducedMotion ? {duration: 0} : {duration: 0.65, ease: [0.22, 1, 0.36, 1]}}
+        >
           <button
             type="button"
             className="supper-taste"
@@ -222,13 +238,41 @@ export function Home() {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-        </div>
+
+          <div className="supper-switcher" role="group" aria-label="Đổi món tiêu điểm">
+            {HERO_SPOTLIGHT_DISHES.map((dish, idx) => {
+              const isSelected = idx === spotlightIdx;
+              return (
+                <button
+                  key={dish.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSpotlightIdx(idx)}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="hero-switcher-pill"
+                      className="supper-switcher-bg"
+                      aria-hidden="true"
+                      transition={
+                        reducedMotion
+                          ? {duration: 0}
+                          : {type: 'spring', stiffness: 420, damping: 32}
+                      }
+                    />
+                  )}
+                  <span className="supper-switcher-label">{dish.shortTitle}</span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
 
         <div className="table-experience">
           <div
             className="table-stage"
             role="group"
-            aria-label="Bàn ăn chọn món"
+            aria-label="Bộ sưu tập món nổi bật"
             onTouchStart={event => {
               swipeHandled.current = false;
               swipeStart.current = {x: event.touches[0].clientX, y: event.touches[0].clientY};
@@ -270,11 +314,17 @@ export function Home() {
               );
             })}
           </div>
+
           <div className="table-navigation">
-            <button type="button" className="table-arrow" onClick={() => moveSpotlight(-1)} aria-label="Món trước"><ArrowLeft size={20} aria-hidden="true" /></button>
-            <span>Chạm để đổi vị</span>
-            <button type="button" className="table-arrow" onClick={() => moveSpotlight(1)} aria-label="Món tiếp theo"><ArrowRight size={20} aria-hidden="true" /></button>
+            <button type="button" className="table-arrow" onClick={() => moveSpotlight(-1)} aria-label="Món trước">
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <span>Lật thẻ đổi vị</span>
+            <button type="button" className="table-arrow" onClick={() => moveSpotlight(1)} aria-label="Món tiếp theo">
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
           </div>
+
           <div className="supper-dish-note" aria-live="polite" aria-atomic="true">
             <div className="table-dish-copy" key={activeSpotlight.id}>
               <h2>{spotlightRecipe?.name || activeSpotlight.shortTitle}</h2>
@@ -288,16 +338,30 @@ export function Home() {
                 </p>
               )}
             </div>
-            <Link to={`/cook?ids=${activeSpotlight.id}`}>Nấu món này <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link to={`/cook?ids=${activeSpotlight.id}`}>
+              <span>Nấu món này</span>
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
         </div>
-        <div className="supper-switcher" role="group" aria-label="Đổi món tiêu điểm">
-          {HERO_SPOTLIGHT_DISHES.map((dish, idx) => (
-            <button key={dish.id} type="button" aria-pressed={idx === spotlightIdx} onClick={() => setSpotlightIdx(idx)}>{dish.shortTitle}</button>
+
+        <div className="supper-credits">
+          {HERO_SPOTLIGHT_DISHES.map(dish => (
+            <RecipePhotoCredit key={dish.id} recipeId={dish.id} />
           ))}
         </div>
-        <div className="supper-credits">{HERO_SPOTLIGHT_DISHES.map(dish => <RecipePhotoCredit key={dish.id} recipeId={dish.id} />)}</div>
       </section>
+
+      <div className="editorial-marquee" aria-hidden="true">
+        <div className="editorial-marquee-track">
+          {[...EDITORIAL_MARQUEE_ITEMS, ...EDITORIAL_MARQUEE_ITEMS].map((item, idx) => (
+            <span key={`${item}-${idx}`} className="editorial-marquee-item">
+              <span className="editorial-marquee-dot" />
+              <span>{item}</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
       <section className="section home-featured" aria-labelledby="recipes-title">
         <ScrollReveal variant="soft">
@@ -384,7 +448,7 @@ export function Home() {
         <div className="quick-moods-grid">
           {QUICK_MOODS.map(({icon: Icon, title, sub, to}, idx) => (
             <ScrollReveal key={title} variant="up" delay={idx * 75}>
-              <Link to={to} className="mood-card">
+              <Link to={to} className={`mood-card mood-card-${idx}`}>
                 <span className="mood-icon" aria-hidden="true"><Icon size={22} /></span>
                 <div className="mood-copy"><strong>{title}</strong><small>{sub}</small></div>
                 <ArrowRight size={15} aria-hidden="true" />

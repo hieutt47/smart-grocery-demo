@@ -4,6 +4,7 @@ import {BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useN
 import {ChefHat, Heart, House, RotateCcw, Search, Sparkles, X} from 'lucide-react';
 import {StoreProvider, useStore} from './context';
 import {Brand, Empty, TasteOnboardingModal} from './components';
+import {ScrollProgressBar} from './reveal';
 import {Home} from './pages/Home';
 import {Recipes} from './pages/Catalog';
 import {Assistant} from './pages/Assistant';
@@ -96,6 +97,7 @@ function App() {
             </Link>
           </div>
         </div>
+        <ScrollProgressBar />
       </header>
 
       {/* Global Error Notice */}

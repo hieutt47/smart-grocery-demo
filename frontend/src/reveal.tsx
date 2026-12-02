@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react';
-import {motion, useReducedMotion, useScroll, useTransform} from 'motion/react';
+import {motion, useReducedMotion, useScroll, useSpring, useTransform} from 'motion/react';
 
 export function ScrollReveal({
   children,
@@ -51,12 +51,12 @@ export function ScrollReveal({
   const initialState = reduced
     ? {opacity: 1, y: 0}
     : variant === 'photo'
-      ? {opacity: 0, y: 30, clipPath: 'inset(8% 0% 0% 0%)'}
+      ? {opacity: 0, y: 30, clipPath: 'inset(8% 0% 0% 0% round 24px)'}
       : {opacity: 0, y: variant === 'soft' ? 14 : 22};
 
   const revealedState =
     variant === 'photo'
-      ? {opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)'}
+      ? {opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 24px)'}
       : {opacity: 1, y: 0};
 
   return (
@@ -94,7 +94,7 @@ export function ParallaxFrame({
     target: ref,
     offset: ['start end', 'end start']
   });
-  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-7%', '7%']);
 
   return (
     <div
@@ -107,11 +107,27 @@ export function ParallaxFrame({
         style={
           reduced
             ? {width: '100%', height: '100%'}
-            : {y, scale: 1.14, width: '100%', height: '100%'}
+            : {y, scale: 1.15, width: '100%', height: '100%'}
         }
       >
         {children}
       </motion.div>
     </div>
+  );
+}
+
+export function ScrollProgressBar() {
+  const reduced = useReducedMotion();
+  const {scrollYProgress} = useScroll();
+  const scaleX = useSpring(scrollYProgress, {stiffness: 200, damping: 30, restDelta: 0.001});
+
+  if (reduced) return null;
+
+  return (
+    <motion.div
+      className="header-scroll-progress"
+      style={{scaleX}}
+      aria-hidden="true"
+    />
   );
 }
