@@ -178,7 +178,7 @@ export function ProductCard({product: p, eager = false}: {product: Product; eage
   </article>;
 }
 
-export function RecipeCard({recipe: r, matchReason}: {recipe: Recipe; matchReason?: string}) {
+export function RecipeCard({recipe: r, matchReason, eager = false}: {recipe: Recipe; matchReason?: string; eager?: boolean}) {
   const {isSaved, toggleSave} = useStore();
   const saved = isSaved(r.id);
   const nutrition = getRecipeNutrition(r.id);
@@ -192,7 +192,7 @@ export function RecipeCard({recipe: r, matchReason}: {recipe: Recipe; matchReaso
     <article className="recipe-card">
       <Link to={`/cook?ids=${r.id}`} className="recipe-card-link" aria-label={`Xem công thức ${r.name}`}>
         <div className="recipe-art">
-          <RecipeVisual recipe={r} className="recipe-photo-cover" decorative={true} />
+          <RecipeVisual recipe={r} className="recipe-photo-cover" decorative={true} eager={eager} />
           <span className="recipe-tag-badge">{tag}</span>
         </div>
         <div className="recipe-body">

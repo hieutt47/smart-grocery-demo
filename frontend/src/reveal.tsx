@@ -26,7 +26,9 @@ export function ScrollReveal({
     if (!node) return;
 
     const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
+    const inVerticalBounds = rect.top < window.innerHeight * 0.98 && rect.bottom > 0;
+    const inHorizontalBounds = rect.left < window.innerWidth * 0.98 && rect.right > 0;
+    if (inVerticalBounds && inHorizontalBounds) {
       setRevealed(true);
       return;
     }
@@ -34,14 +36,14 @@ export function ScrollReveal({
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          if (entry.isIntersecting || (entry.boundingClientRect.top < window.innerHeight && entry.boundingClientRect.left < window.innerWidth)) {
             setRevealed(true);
             observer.disconnect();
             break;
           }
         }
       },
-      {threshold: 0.08, rootMargin: '0px 0px -28px 0px'}
+      {threshold: 0.05, rootMargin: '0px'}
     );
 
     observer.observe(node);
@@ -51,12 +53,12 @@ export function ScrollReveal({
   const initialState = reduced
     ? {opacity: 1, y: 0}
     : variant === 'photo'
-      ? {opacity: 0, y: 30, clipPath: 'inset(8% 0% 0% 0% round 24px)'}
-      : {opacity: 0, y: variant === 'soft' ? 14 : 22};
+      ? {opacity: 0, y: 20, clipPath: 'inset(6% 0% 0% 0% round 20px)'}
+      : {opacity: 0, y: variant === 'soft' ? 10 : 16};
 
   const revealedState =
     variant === 'photo'
-      ? {opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 24px)'}
+      ? {opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 20px)'}
       : {opacity: 1, y: 0};
 
   return (
@@ -68,7 +70,7 @@ export function ScrollReveal({
         reduced
           ? {duration: 0}
           : {
-              duration: variant === 'photo' ? 0.78 : 0.65,
+              duration: variant === 'photo' ? 0.65 : 0.55,
               delay: delay / 1000,
               ease: [0.22, 1, 0.36, 1]
             }
@@ -94,7 +96,7 @@ export function ParallaxFrame({
     target: ref,
     offset: ['start end', 'end start']
   });
-  const y = useTransform(scrollYProgress, [0, 1], ['-7%', '7%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
 
   return (
     <div
@@ -107,7 +109,7 @@ export function ParallaxFrame({
         style={
           reduced
             ? {width: '100%', height: '100%'}
-            : {y, scale: 1.15, width: '100%', height: '100%'}
+            : {y, scale: 1.12, width: '100%', height: '100%'}
         }
       >
         {children}
