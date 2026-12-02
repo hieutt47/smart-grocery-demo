@@ -1,4 +1,5 @@
-import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
+import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {motion, useReducedMotion, useScroll, useTransform} from 'motion/react';
 
 export function ScrollReveal({
   children,
@@ -12,14 +13,11 @@ export function ScrollReveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [revealed, setRevealed] = useState(false);
+  const reduced = useReducedMotion();
+  const [revealed, setRevealed] = useState(Boolean(reduced));
 
   useEffect(() => {
-    if (
-      typeof window === 'undefined' ||
-      !('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (reduced || typeof window === 'undefined' || !('IntersectionObserver' in window)) {
       setRevealed(true);
       return;
     }
@@ -43,21 +41,77 @@ export function ScrollReveal({
           }
         }
       },
-      {threshold: 0.08, rootMargin: '0px 0px -32px 0px'}
+      {threshold: 0.08, rootMargin: '0px 0px -28px 0px'}
     );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [reduced]);
+
+  const initialState = reduced
+    ? {opacity: 1, y: 0}
+    : variant === 'photo'
+      ? {opacity: 0, y: 30, clipPath: 'inset(8% 0% 0% 0%)'}
+      : {opacity: 0, y: variant === 'soft' ? 14 : 22};
+
+  const revealedState =
+    variant === 'photo'
+      ? {opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)'}
+      : {opacity: 1, y: 0};
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={initialState}
+      animate={revealed ? revealedState : initialState}
+      transition={
+        reduced
+          ? {duration: 0}
+          : {
+              duration: variant === 'photo' ? 0.78 : 0.65,
+              delay: delay / 1000,
+              ease: [0.22, 1, 0.36, 1]
+            }
+      }
+      className={`sr-item sr-${variant} ${revealed ? 'is-revealed' : ''} ${className}`.trim()}
+      data-revealed={revealed ? 'true' : 'false'}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function ParallaxFrame({
+  children,
+  className = ''
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const {scrollYProgress} = useScroll({
+    target: ref,
+    offset: ['start end', 'end start']
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
     <div
       ref={ref}
-      className={`sr-item sr-${variant} ${revealed ? 'is-revealed' : ''} ${className}`.trim()}
-      data-revealed={revealed ? 'true' : 'false'}
-      style={delay ? ({'--sr-delay': `${delay}ms`} as CSSProperties) : undefined}
+      className={`parallax-frame ${className}`.trim()}
+      style={{position: 'relative', overflow: 'hidden', width: '100%', height: '100%'}}
     >
-      {children}
+      <motion.div
+        className="parallax-inner"
+        style={
+          reduced
+            ? {width: '100%', height: '100%'}
+            : {y, scale: 1.14, width: '100%', height: '100%'}
+        }
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }

@@ -19,7 +19,7 @@ import {LoadState, RecipeCard} from '../components';
 import {useResource, useStore} from '../context';
 import {getRecipeNutrition, OFFICE_LUNCH_OPTIONS, type OfficeLunchOption} from '../nutrition';
 import {RecipePhotoCredit, RecipeVisual} from '../recipe-art';
-import {ScrollReveal} from '../reveal';
+import {ParallaxFrame, ScrollReveal} from '../reveal';
 import './home.css';
 import {
   getTasteProfile,
@@ -204,9 +204,12 @@ export function Home() {
             </span>
           </button>
 
-          <h1 id="hero-title">Hôm nay ăn gì?</h1>
+          <h1 id="hero-title">
+            Hôm nay ăn gì?
+            <span className="hero-editorial-italic">Ngon từ điều giản dị.</span>
+          </h1>
           <p className="supper-intro">Một món quen ấm nóng. Một mâm cơm vừa ý. Một chút thảnh thơi khi về nhà.</p>
-          <p className="supper-instruction">Chọn món đánh thức vị giác của bạn, xem cách nấu và lên checklist nguyên liệu trong 1 chạm.</p>
+          <p className="supper-instruction">Chọn món đánh thức vị giác của bạn, xem cách nấu từng bước và lên checklist đi chợ trong 1 chạm.</p>
 
           <div className="home-intro-actions">
             <Link className="button primary" to="/recipes">
@@ -352,7 +355,9 @@ export function Home() {
                 onClick={() => recordTasteSignal(dish.tags, 'view', dish.id)}
               >
                 <div className="crave-card-media">
-                  <RecipeVisual recipe={{id: dish.id, name: dish.name}} decorative />
+                  <ParallaxFrame>
+                    <RecipeVisual recipe={{id: dish.id, name: dish.name}} decorative />
+                  </ParallaxFrame>
                   <div className="crave-card-scrim" aria-hidden="true" />
                 </div>
                 <span className="crave-card-meta">
@@ -362,6 +367,9 @@ export function Home() {
                   <span className="crave-card-eyebrow">{dish.eyebrow}</span>
                   <h3>{dish.name}</h3>
                   <p>{dish.craving}</p>
+                  <span className="crave-card-action">
+                    Xem cách nấu <ArrowRight size={14} aria-hidden="true" />
+                  </span>
                 </div>
               </Link>
             </ScrollReveal>

@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate} from 'react-router-dom';
-import {ChefHat, Heart, House, Info, RotateCcw, Search, Sparkles, X} from 'lucide-react';
+import {ChefHat, Heart, House, RotateCcw, Search, Sparkles, X} from 'lucide-react';
 import {StoreProvider, useStore} from './context';
 import {Brand, Empty, TasteOnboardingModal} from './components';
 import {Home} from './pages/Home';
@@ -10,6 +10,11 @@ import {Assistant} from './pages/Assistant';
 import {Cook} from './pages/Cook';
 import {SavedRecipes} from './pages/Saved';
 import {About} from './pages/About';
+import '@fontsource/playfair-display/500.css';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/400-italic.css';
+import '@fontsource/playfair-display/600-italic.css';
 import './styles.css';
 import './pivot.css';
 
@@ -47,12 +52,12 @@ function RecipeSearch() {
         name="q"
         autoComplete="off"
         aria-label="Tìm món ăn hoặc công thức"
-        placeholder="Tìm món nhanh, eat clean, gà, trứng…"
+        placeholder="Tìm món, nguyên liệu…"
         value={search}
         onChange={event => setSearch(event.target.value)}
       />
       <button type="submit" aria-label="Tìm công thức">
-        <Search size={19} aria-hidden="true" />
+        <Search size={17} aria-hidden="true" />
       </button>
     </form>
   );
@@ -72,36 +77,25 @@ function App() {
         Chuyển đến nội dung chính
       </a>
 
-      {/* Top Banner */}
-      <div className="demo-banner-strip" role="banner">
-        <div className="demo-banner-content">
-          <span className="demo-indicator-dot" />
-          <span>Chọn món · Xem cách nấu · Lên danh sách nguyên liệu</span>
-          <Link to="/about" className="demo-banner-link">
-            <span>Về Bữa Nhà</span>
-            <Info size={13} className="inline-icon" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-
       <header className="site-header commerce-header">
         <div className="commerce-masthead">
           <Brand />
-          <RecipeSearch />
-          <Link className="header-cart commerce-cart" to="/saved" aria-label={`Đã lưu ${store.savedIds.length} món ăn`}>
-            <Heart size={20} />
-            <span>Đã lưu</span>
-            <b>{store.savedIds.length}</b>
-          </Link>
+          <nav className="commerce-links" aria-label="Điều hướng chính">
+            <NavLink to="/" end>Trang chủ</NavLink>
+            <NavLink to="/assistant"><Sparkles size={14} aria-hidden="true" /> Gợi ý món</NavLink>
+            <NavLink to="/recipes">Góc bếp</NavLink>
+            <NavLink to="/saved">Món đã lưu</NavLink>
+            <NavLink to="/about">Về Bữa Nhà</NavLink>
+          </nav>
+          <div className="commerce-actions">
+            <RecipeSearch />
+            <Link className="header-cart commerce-cart" to="/saved" aria-label={`Đã lưu ${store.savedIds.length} món ăn`}>
+              <Heart size={18} />
+              <span>Đã lưu</span>
+              <b>{store.savedIds.length}</b>
+            </Link>
+          </div>
         </div>
-        <nav className="commerce-links" aria-label="Điều hướng chính">
-          <NavLink to="/" end>Trang chủ</NavLink>
-          <NavLink to="/assistant"><Sparkles size={15} aria-hidden="true" /> Gợi ý món</NavLink>
-          <NavLink to="/recipes">Góc bếp</NavLink>
-          <NavLink to="/saved">Món đã lưu</NavLink>
-          <NavLink to="/about">Về Bữa Nhà</NavLink>
-          <span aria-hidden="true">Từ chọn món đến chuẩn bị bữa ăn.</span>
-        </nav>
       </header>
 
       {/* Global Error Notice */}
