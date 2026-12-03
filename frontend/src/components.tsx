@@ -1,33 +1,24 @@
 import {
-  Amphora,
-  Apple,
+  ArrowLeft,
   ArrowRight,
-  Banana,
-  Beef,
-  Carrot,
+  Briefcase,
   Check,
-  Citrus,
   Clock3,
-  Drumstick,
-  Egg,
-  Fish,
-  Ham,
   Heart,
+  HeartHandshake,
+  HeartPulse,
+  Home as HomeIcon,
+  Info,
   Leaf,
-  LeafyGreen,
   Minus,
   Plus,
-  Salad,
-  Shell,
   Sparkles,
-  Sprout,
   Users,
-  Wheat,
+  Wallet,
   X
 } from 'lucide-react';
-import {useState, useEffect, type ComponentType} from 'react';
+import {useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
-import {money} from './api';
 import {useStore} from './context';
 import {getRecipeNutrition} from './nutrition';
 import {getPantryStaples, savePantryStaples, STAPLE_DEFINITIONS} from './pantry';
@@ -45,32 +36,7 @@ import {
   type TasteProfile
 } from './taste';
 import {RecipeVisual} from './recipe-art';
-import {
-  ChiliIcon,
-  CornIcon,
-  CucumberIcon,
-  GarlicIcon,
-  GingerIcon,
-  MangoIcon,
-  MushroomIcon,
-  NoodleIcon,
-  OilBottleIcon,
-  OrangeIcon,
-  PepperMillIcon,
-  PotatoIcon,
-  PumpkinIcon,
-  RiceBowlIcon,
-  SaltShakerIcon,
-  SauceBottleIcon,
-  ScallionIcon,
-  ShallotIcon,
-  SugarBowlIcon,
-  TofuIcon,
-  TomatoIcon,
-  WatermelonIcon,
-  YogurtIcon
-} from './product-icons';
-import type {Product, Recipe} from './types';
+import type {Recipe} from './types';
 
 const TAG_LABELS: Record<string, string> = {
   'món mặn': 'Món mặn',
@@ -90,98 +56,91 @@ const TAG_LABELS: Record<string, string> = {
   'cuối tuần': 'Cuối tuần'
 };
 
-const productPhotos: Record<string, string> = {
-  tomato: new URL('./assets/tomatoes.jpg', import.meta.url).href,
-  eggs: new URL('./assets/eggs.jpg', import.meta.url).href,
-  chicken: new URL('./assets/chicken.jpg', import.meta.url).href,
-  greens: new URL('./assets/greens.jpg', import.meta.url).href
-};
-
-type IconComponent = ComponentType<{size?: number; strokeWidth?: number; className?: string}>;
-
-// Mỗi SKU một hình riêng để các ô chưa có ảnh vẫn phân biệt được với nhau
-const PRODUCT_ICONS: Record<string, IconComponent> = {
-  chicken: Drumstick,
-  beef: Beef,
-  pork: Ham,
-  fish: Fish,
-  shrimp: Shell,
-  eggs: Egg,
-  tofu: TofuIcon,
-  tomato: TomatoIcon,
-  greens: LeafyGreen,
-  spinach: Leaf,
-  ginger: GingerIcon,
-  garlic: GarlicIcon,
-  onion: ScallionIcon,
-  carrot: Carrot,
-  potato: PotatoIcon,
-  pumpkin: PumpkinIcon,
-  cucumber: CucumberIcon,
-  lettuce: Salad,
-  mushroom: MushroomIcon,
-  lime: Citrus,
-  rice: RiceBowlIcon,
-  noodles: NoodleIcon,
-  oil: OilBottleIcon,
-  'fish-sauce': Amphora,
-  'soy-sauce': SauceBottleIcon,
-  salt: SaltShakerIcon,
-  sugar: SugarBowlIcon,
-  pepper: PepperMillIcon,
-  banana: Banana,
-  orange: OrangeIcon,
-  chili: ChiliIcon,
-  shallot: ShallotIcon,
-  corn: CornIcon,
-  watermelon: WatermelonIcon,
-  mango: MangoIcon,
-  yogurt: YogurtIcon
-};
-
-// Dự phòng cho SKU lạ: vẫn có hình theo nhóm hàng thay vì ô trống
-const CATEGORY_ICONS: Record<string, IconComponent> = {
-  'Rau củ': Carrot,
-  'Thịt & cá': Beef,
-  'Trứng & đậu': Egg,
-  'Gạo & gia vị': Wheat,
-  'Trái cây': Apple
-};
-
-export function ProductVisual({id, name, category, loading = 'lazy'}: {id: string; name: string; category?: string; loading?: 'lazy' | 'eager'}) {
-  if (productPhotos[id]) {
-    return <img className="product-photo" src={productPhotos[id]} alt={name} loading={loading} width="700" height="560" />;
+function renderPersonaIcon(id: PersonaId) {
+  const props = {size: 18, strokeWidth: 1.8, className: 'persona-btn-icon', 'aria-hidden': true as const};
+  switch (id) {
+    case 'office_busy':
+      return <Briefcase {...props} />;
+    case 'fit_eatclean':
+      return <Leaf {...props} />;
+    case 'student_saver':
+      return <Wallet {...props} />;
+    case 'maternity_care':
+      return <HeartHandshake {...props} />;
+    case 'kid_elder_family':
+      return <Users {...props} />;
+    case 'health_recovery':
+      return <HeartPulse {...props} />;
+    case 'family_care':
+      return <HomeIcon {...props} />;
+    default:
+      return <Sparkles {...props} />;
   }
-  const Icon = PRODUCT_ICONS[id] ?? (category ? CATEGORY_ICONS[category] : undefined) ?? Sprout;
-  return (
-    <span className="product-placeholder" role="img" aria-label={name}>
-      <Icon size={44} strokeWidth={1.5} />
-    </span>
-  );
-}
-
-export function CategoryIcon({category, size = 44}: {category?: string; size?: number}) {
-  const Icon = (category ? CATEGORY_ICONS[category] : undefined) ?? Sprout;
-  return <Icon size={size} strokeWidth={1.5} />;
 }
 
 export function Brand() {
-  return <Link to="/" className="brand" aria-label="Bữa Nhà - Trang chủ"><span className="brand-mark"><Leaf size={24} strokeWidth={1.6} aria-hidden="true" /></span><span className="brand-text"><span className="brand-title">Bữa Nhà<span>.</span></span><span className="brand-sub">Chăm chút từ điều giản dị</span></span></Link>;
+  return (
+    <Link to="/" className="brand" aria-label="Bữa Nhà - Trang chủ">
+      <span className="brand-mark">
+        <Leaf size={20} strokeWidth={1.8} aria-hidden="true" />
+      </span>
+      <span className="brand-text">
+        <span className="brand-title">
+          Bữa Nhà<span>.</span>
+        </span>
+        <span className="brand-sub">Chăm chút từ điều giản dị</span>
+      </span>
+    </Link>
+  );
 }
 
-export function Quantity({value, onChange, max = 99, disabled = false}: {value: number; onChange: (v: number) => void; max?: number; disabled?: boolean}) {
-  return <div className="quantity" role="group" aria-label="Điều chỉnh số lượng"><button type="button" onClick={() => onChange(value - 1)} disabled={disabled || value <= 1} aria-label="Giảm số lượng" className="qty-btn"><Minus size={15} aria-hidden="true" /></button><span className="qty-value" aria-live="polite">{value}</span><button type="button" onClick={() => onChange(value + 1)} disabled={disabled || value >= max} aria-label="Tăng số lượng" className="qty-btn"><Plus size={15} aria-hidden="true" /></button></div>;
+export function Quantity({
+  value,
+  onChange,
+  max = 99,
+  disabled = false
+}: {
+  value: number;
+  onChange: (v: number) => void;
+  max?: number;
+  disabled?: boolean;
+}) {
+  return (
+    <div className="quantity" role="group" aria-label="Điều chỉnh số lượng">
+      <button
+        type="button"
+        onClick={() => onChange(value - 1)}
+        disabled={disabled || value <= 1}
+        aria-label="Giảm số lượng"
+        className="qty-btn"
+      >
+        <Minus size={15} aria-hidden="true" />
+      </button>
+      <span className="qty-value" aria-live="polite">
+        {value}
+      </span>
+      <button
+        type="button"
+        onClick={() => onChange(value + 1)}
+        disabled={disabled || value >= max}
+        aria-label="Tăng số lượng"
+        className="qty-btn"
+      >
+        <Plus size={15} aria-hidden="true" />
+      </button>
+    </div>
+  );
 }
 
-export function ProductCard({product: p, eager = false}: {product: Product; eager?: boolean}) {
-  const {addProduct, busy, ready} = useStore();
-  return <article className="product-card" aria-label={p.name}>
-    <Link to={`/products/${p.id}`} className="product-art" tabIndex={-1} aria-hidden="true"><ProductVisual id={p.id} name={p.name} category={p.category} loading={eager ? 'eager' : 'lazy'} /></Link>
-    <div className="product-body"><span className="product-category-tag">{p.category}</span><h3 className="product-heading"><Link className="product-name" to={`/products/${p.id}`}>{p.name}</Link></h3><p className="product-unit">Gói {p.pack_size} {p.unit}</p><div className="product-bottom"><strong className="product-price">{money(p.price)}</strong><button type="button" className="add-button" aria-label={`Thêm ${p.name} vào giỏ hàng`} disabled={busy || !ready || !p.available} onClick={() => void addProduct(p.id)}><Plus size={22} strokeWidth={2.4} aria-hidden="true" /><span>Thêm</span></button></div>{!p.available && <span className="product-out-of-stock">Tạm hết hàng</span>}</div>
-  </article>;
-}
-
-export function RecipeCard({recipe: r, matchReason, eager = false}: {recipe: Recipe; matchReason?: string; eager?: boolean}) {
+export function RecipeCard({
+  recipe: r,
+  matchReason,
+  eager = false
+}: {
+  recipe: Recipe;
+  matchReason?: string;
+  eager?: boolean;
+}) {
   const {isSaved, toggleSave} = useStore();
   const saved = isSaved(r.id);
   const nutrition = getRecipeNutrition(r.id);
@@ -190,7 +149,10 @@ export function RecipeCard({recipe: r, matchReason, eager = false}: {recipe: Rec
     r.tags?.find(t => ['gà', 'bò', 'heo', 'cá', 'tôm', 'trứng', 'đậu', 'rau', 'mì', 'nhanh'].includes(t)) ||
     r.tags?.[0] ||
     'Món ngon';
-  const tag = nutrition.eatClean ? 'Eat clean' : TAG_LABELS[primaryTag] || primaryTag.charAt(0).toUpperCase() + primaryTag.slice(1);
+  const tag = nutrition.eatClean
+    ? 'Eat clean'
+    : TAG_LABELS[primaryTag] || primaryTag.charAt(0).toUpperCase() + primaryTag.slice(1);
+
   return (
     <article className="recipe-card">
       <Link to={`/cook?ids=${r.id}`} className="recipe-card-link" aria-label={`Xem công thức ${r.name}`}>
@@ -199,14 +161,25 @@ export function RecipeCard({recipe: r, matchReason, eager = false}: {recipe: Rec
           <span className="recipe-tag-badge">{tag}</span>
         </div>
         <div className="recipe-body">
-          {matchReason && <span className="recipe-match-pill">✨ {matchReason}</span>}
+          {matchReason && (
+            <span className="recipe-match-pill">
+              <Sparkles size={11} aria-hidden="true" />
+              <span>{matchReason}</span>
+            </span>
+          )}
           <div className="recipe-meta">
-            <span><Clock3 size={13} aria-hidden="true" /> {r.minutes} phút</span>
-            <span><Users size={13} aria-hidden="true" /> {r.servings} người</span>
+            <span>
+              <Clock3 size={13} aria-hidden="true" /> {r.minutes} phút
+            </span>
+            <span>
+              <Users size={13} aria-hidden="true" /> {r.servings} người
+            </span>
             <span className="kcal-pill">~{nutrition.kcal} kcal</span>
           </div>
           <h3 className="recipe-title">{r.name}</h3>
-          <span className="recipe-action-link">Xem công thức <ArrowRight size={15} aria-hidden="true" /></span>
+          <span className="recipe-action-link">
+            Xem công thức <ArrowRight size={14} aria-hidden="true" />
+          </span>
         </div>
       </Link>
       <button
@@ -228,21 +201,53 @@ export function RecipeCard({recipe: r, matchReason, eager = false}: {recipe: Rec
 }
 
 export function Empty({title, text, to, label}: {title: string; text: string; to?: string; label?: string}) {
-  return <div className="empty-state" role="status"><span className="empty-icon"><Sparkles size={38} strokeWidth={1.4} aria-hidden="true" /></span><h2>{title}</h2><p className="muted">{text}</p>{to && <Link className="button primary" to={to}>{label}<ArrowRight size={16} aria-hidden="true" /></Link>}</div>;
+  return (
+    <div className="empty-state" role="status">
+      <span className="empty-icon">
+        <Sparkles size={34} strokeWidth={1.5} aria-hidden="true" />
+      </span>
+      <h2>{title}</h2>
+      <p className="muted">{text}</p>
+      {to && (
+        <Link className="button primary" to={to}>
+          {label}
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      )}
+    </div>
+  );
 }
 
 export function LoadState({loading, error, retry}: {loading: boolean; error: string; retry: () => void}) {
-  if (error) return <div className="inline-error" role="alert"><p>{error}</p><button type="button" className="button secondary small-button" onClick={retry}>Thử kết nối lại</button></div>;
-  if (loading) return <div className="loading" role="status"><span className="spinner" />Đang tải dữ liệu…</div>;
+  if (error) {
+    return (
+      <div className="inline-error" role="alert">
+        <p>{error}</p>
+        <button type="button" className="button secondary small-button" onClick={retry}>
+          Thử kết nối lại
+        </button>
+      </div>
+    );
+  }
+  if (loading) {
+    return (
+      <div className="loading" role="status">
+        <span className="spinner" />
+        <span>Đang tải dữ liệu…</span>
+      </div>
+    );
+  }
   return null;
 }
 
 export function PageTitle({eyebrow, title, description}: {eyebrow?: string; title: string; description?: string}) {
-  return <div className="page-title">{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1>{description && <p className="page-desc">{description}</p>}</div>;
-}
-
-export function DemoNote() {
-  return <p className="demo-note-box"><Leaf size={16} aria-hidden="true" /><span>Gợi ý món ăn & chi phí tham khảo cho dân văn phòng · Hoàn toàn miễn phí.</span></p>;
+  return (
+    <div className="page-title">
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      {description && <p className="page-desc">{description}</p>}
+    </div>
+  );
 }
 
 export function PantryModal({open, onClose}: {open: boolean; onClose: () => void}) {
@@ -273,7 +278,9 @@ export function PantryModal({open, onClose}: {open: boolean; onClose: () => void
       <div className="pantry-modal">
         <div className="pantry-modal-header">
           <div className="flex-row items-center gap-2">
-            <span className="pantry-modal-badge" aria-hidden="true"><Sparkles size={18} /></span>
+            <span className="pantry-modal-badge" aria-hidden="true">
+              <Sparkles size={18} />
+            </span>
             <div>
               <h2>Tủ gia vị nhà mình</h2>
               <span className="small muted">Ghi nhớ gia vị bạn luôn có sẵn</span>
@@ -284,7 +291,7 @@ export function PantryModal({open, onClose}: {open: boolean; onClose: () => void
           </button>
         </div>
 
-        <p className="pantry-modal-desc small muted">
+        <p className="small muted">
           Đánh dấu những món bếp nhà bạn <strong>luôn có sẵn</strong>. Trợ lý AI và công thức sẽ tự động bỏ qua để bạn không phải mua thừa!
         </p>
 
@@ -299,7 +306,6 @@ export function PantryModal({open, onClose}: {open: boolean; onClose: () => void
                 onClick={() => toggle(s.id)}
                 aria-pressed={hasIt}
               >
-                <span className="pantry-staple-emoji" aria-hidden="true">{s.emoji}</span>
                 <span className="pantry-staple-name">{s.name}</span>
                 <span className={`pantry-staple-check ${hasIt ? 'checked' : ''}`}>
                   {hasIt ? <Check size={13} aria-hidden="true" /> : <Plus size={13} aria-hidden="true" />}
@@ -445,7 +451,10 @@ export function TasteOnboardingModal() {
       <div className="taste-onboarding-modal">
         <div className="taste-onboarding-top">
           <div className="taste-step-meta">
-            <span className="eyebrow">✨ Làm quen 1 lần duy nhất</span>
+            <span className="eyebrow">
+              <Sparkles size={13} aria-hidden="true" />
+              <span>Làm quen 1 lần duy nhất</span>
+            </span>
             <span className="taste-step-counter">Câu {step} / 4</span>
           </div>
           <div className="taste-step-bar taste-step-bar-4" aria-hidden="true">
@@ -468,7 +477,7 @@ export function TasteOnboardingModal() {
                   aria-pressed={taste.persona === p.id}
                   onClick={() => selectPersona(p.id)}
                 >
-                  <span className="persona-btn-emoji" aria-hidden="true">{p.emoji}</span>
+                  {renderPersonaIcon(p.id)}
                   <strong>{p.title}</strong>
                   <small>{p.sub}</small>
                 </button>
@@ -503,7 +512,10 @@ export function TasteOnboardingModal() {
                   onClick={clearHealthAndNext}
                 >
                   <div className="taste-health-copy">
-                    <strong>✅ Bình thường, không có lưu ý sức khỏe đặc biệt</strong>
+                    <strong>
+                      <Check size={15} className="text-emerald" aria-hidden="true" />
+                      <span>Bình thường, không có lưu ý sức khỏe đặc biệt</span>
+                    </strong>
                     <small>Ăn uống đa dạng, không cần kiêng cữ bệnh lý</small>
                   </div>
                 </button>
@@ -551,7 +563,10 @@ export function TasteOnboardingModal() {
                 })}
               </div>
               <p className="small muted taste-step-hint">
-                💡 Nếu bạn không dị ứng hay kiêng nguyên liệu nào, chỉ cần bấm <strong>Hoàn tất</strong> ngay bên dưới!
+                <Info size={14} className="text-emerald" aria-hidden="true" />
+                <span>
+                  Nếu bạn không dị ứng hay kiêng nguyên liệu nào, chỉ cần bấm <strong>Hoàn tất</strong> ngay bên dưới!
+                </span>
               </p>
             </div>
           )}
@@ -568,7 +583,8 @@ export function TasteOnboardingModal() {
               className="button secondary small-button"
               onClick={() => setStep(s => (s === 4 ? 3 : s === 3 ? 2 : 1))}
             >
-              <span>← Quay lại</span>
+              <ArrowLeft size={15} aria-hidden="true" />
+              <span>Quay lại</span>
             </button>
           )}
 
@@ -584,7 +600,7 @@ export function TasteOnboardingModal() {
           ) : (
             <button type="button" className="button primary small-button" onClick={completeOnboarding}>
               <Check size={15} aria-hidden="true" />
-              <span>Hoàn tất & Xem món hợp gu</span>
+              <span>Hoàn tất &amp; Xem món hợp gu</span>
             </button>
           )}
         </div>
@@ -592,4 +608,3 @@ export function TasteOnboardingModal() {
     </div>
   );
 }
-

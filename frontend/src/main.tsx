@@ -18,9 +18,9 @@ import '@fontsource/playfair-display/600.css';
 import '@fontsource/playfair-display/700.css';
 import '@fontsource/playfair-display/400-italic.css';
 import '@fontsource/playfair-display/600-italic.css';
-import './styles.css';
-import './pivot.css';
-import './app-polish.css';
+import './styles/tokens.css';
+import './styles/app.css';
+import './styles/pages.css';
 
 const NAVIGATION = [
   {to: '/', label: 'Trang chủ', icon: House},

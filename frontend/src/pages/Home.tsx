@@ -21,7 +21,6 @@ import {useResource, useStore} from '../context';
 import {getRecipeNutrition, OFFICE_LUNCH_OPTIONS, type OfficeLunchOption} from '../nutrition';
 import {RecipeVisual} from '../recipe-art';
 import {ParallaxFrame, ScrollReveal} from '../reveal';
-import './home.css';
 import {
   getTasteProfile,
   openTasteOnboarding,

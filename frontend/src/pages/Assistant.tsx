@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {Link, useSearchParams} from 'react-router-dom';
-import {ArrowRight, Bot, Brain, ChefHat, Clock3, Dices, Heart, HeartPulse, RotateCcw, Send, Share2, Sparkles, UtensilsCrossed, X} from 'lucide-react';
+import {ArrowRight, Bot, Brain, ChefHat, Clock3, Dices, Heart, HeartPulse, RotateCcw, Send, Share2, SlidersHorizontal, Sparkles, UtensilsCrossed, X} from 'lucide-react';
 import {api, money, trackEvent} from '../api';
 import {useResource, useStore} from '../context';
 import {LoadState, PageTitle, PantryModal} from '../components';
@@ -384,7 +384,8 @@ export function Assistant() {
                 onClick={openTasteOnboarding}
                 title="Chọn hoặc đổi gu ăn uống cá nhân"
               >
-                <span>{activePersona ? `${activePersona.emoji} ${activePersona.title}` : '🎯 Gu ăn uống'}</span>
+                <SlidersHorizontal size={13} aria-hidden="true" />
+                <span>{activePersona ? activePersona.title : 'Gu ăn uống'}</span>
               </button>
               <button
                 type="button"
@@ -441,7 +442,7 @@ export function Assistant() {
                 </span>
                 <h3>Chào bạn, hôm nay gian bếp nhà mình thế nào?</h3>
                 <p className="muted">
-                  Hãy thử gõ “100k cho 2 người” hoặc chọn một câu gợi ý mẫu bên trên để bắt đầu nhé.
+                  Hãy thử gõ “100k cho 2 người” hoặc chọn một câu gợi ý mẫu để bắt đầu nhé.
                 </p>
               </div>
             )}
@@ -482,7 +483,7 @@ export function Assistant() {
                             <span className="suggestion-combo-badge">Combo {s.recipes.length} món</span>
                           )}
                           {s.recipes.some(r => r.is_custom || r.id.startsWith('custom-')) && (
-                            <span className="custom-ai-badge">✨ AI thiết kế riêng</span>
+                            <span className="custom-ai-badge">AI thiết kế riêng</span>
                           )}
                         </div>
 

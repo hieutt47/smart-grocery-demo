@@ -198,7 +198,7 @@ export function Cook() {
               </div>
               <div className="cook-single-info">
                 <span className="eyebrow">
-                  {recipes[0].is_custom ? '✨ AI thiết kế riêng · Chi tiết công thức' : 'Chi tiết công thức & nguyên liệu'}
+                  {recipes[0].is_custom ? 'AI thiết kế riêng · Chi tiết công thức' : 'Chi tiết công thức & nguyên liệu'}
                 </span>
                 <h1>{recipes[0].name}</h1>
                 <div className="cook-cover-tags">
@@ -450,7 +450,7 @@ export function Cook() {
               {!quote?.items.length && !quoteLoading && (
                 <div className="selection-hint">
                   <Info size={18} className="text-emerald" aria-hidden="true" />
-                  <span>Hãy tích chọn ít nhất một nguyên liệu bên trái để tạo danh sách đi chợ.</span>
+                  <span>Hãy tích chọn ít nhất một nguyên liệu trong công thức để tạo danh sách đi chợ.</span>
                 </div>
               )}
 

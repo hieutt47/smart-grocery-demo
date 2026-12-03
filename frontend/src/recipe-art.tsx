@@ -1,20 +1,20 @@
 import {useState} from 'react';
+import {Beef, ChefHat, Drumstick, Egg, Fish, Flame, Leaf, Salad, Soup, UtensilsCrossed} from 'lucide-react';
 import {RECIPE_PHOTOS} from './recipe-photos';
 
-function inferDishEmoji(id: string): string {
+function renderDishIcon(id: string) {
   const k = id.toLowerCase();
-  if (k.includes('salad')) return '🥗';
-  if (k.includes('canh') || k.includes('sup') || k.includes('chao')) return '🍲';
-  if (k.includes('mi-') || k.includes('mien-') || k.includes('bun-') || k.includes('pho')) return '🍜';
-  if (k.includes('com-chien') || k.includes('com-')) return '🍛';
-  if (k.includes('tom')) return '🍤';
-  if (k.includes('ca-')) return '🐟';
-  if (k.includes('ga')) return '🍗';
-  if (k.includes('bo')) return '🥩';
-  if (k.includes('trung') || k.includes('yen-mach')) return '🍳';
-  if (k.includes('dau-hu')) return '🥘';
-  if (k.includes('rau') || k.includes('cai') || k.includes('nam') || k.includes('bi-do')) return '🥬';
-  return '🍲';
+  const props = {size: 32, strokeWidth: 1.6, 'aria-hidden': true as const};
+  if (k.includes('salad')) return <Salad {...props} />;
+  if (k.includes('canh') || k.includes('sup') || k.includes('chao')) return <Soup {...props} />;
+  if (k.includes('mi-') || k.includes('mien-') || k.includes('bun-') || k.includes('pho')) return <UtensilsCrossed {...props} />;
+  if (k.includes('ca-')) return <Fish {...props} />;
+  if (k.includes('ga')) return <Drumstick {...props} />;
+  if (k.includes('bo')) return <Beef {...props} />;
+  if (k.includes('trung') || k.includes('yen-mach')) return <Egg {...props} />;
+  if (k.includes('dau-hu') || k.includes('nuong') || k.includes('xao') || k.includes('rang')) return <Flame {...props} />;
+  if (k.includes('rau') || k.includes('cai') || k.includes('nam') || k.includes('bi-do')) return <Leaf {...props} />;
+  return <ChefHat {...props} />;
 }
 
 function inferPlateTheme(id: string, color?: string): string {
@@ -42,7 +42,6 @@ export function RecipeVisual({
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const available = photo && failedSource !== photo.large;
   const theme = inferPlateTheme(recipe.id, recipe.color);
-  const emoji = recipe.emoji || inferDishEmoji(recipe.id);
 
   return (
     <div
@@ -57,7 +56,7 @@ export function RecipeVisual({
         <img
           src={photo.large}
           srcSet={`${photo.small} ${photo.smallWidth}w, ${photo.large} ${photo.width}w`}
-          sizes="(max-width: 680px) calc(100vw - 48px), (max-width: 1100px) 50vw, 420px"
+          sizes="(max-width: 680px) calc(50vw - 24px), (max-width: 1100px) 50vw, 420px"
           width={photo.width}
           height={photo.height}
           alt=""
@@ -70,9 +69,7 @@ export function RecipeVisual({
       ) : (
         <div className={`recipe-plate-art plate-theme-${theme}`} aria-hidden="true">
           <span className="recipe-plate-outer">
-            <span className="recipe-plate-inner">
-              <span className="recipe-plate-emoji">{emoji}</span>
-            </span>
+            <span className="recipe-plate-inner">{renderDishIcon(recipe.id)}</span>
           </span>
         </div>
       )}
