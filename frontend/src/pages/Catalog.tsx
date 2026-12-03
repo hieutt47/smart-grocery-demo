@@ -4,6 +4,7 @@ import {ArrowRight, Sparkles} from 'lucide-react';
 import {Empty, LoadState, PageTitle, RecipeCard} from '../components';
 import {useResource} from '../context';
 import {getRecipeNutrition} from '../nutrition';
+import {RECIPE_PHOTOS} from '../recipe-photos';
 import {getTasteProfile, rankRecipesForYou, subscribeTaste} from '../taste';
 import type {Recipe} from '../types';
 
@@ -65,8 +66,10 @@ export function Recipes() {
       return true;
     })
     .sort((a, b) => {
-      if (filterParam !== 'for-you') return 0;
-      return (rankedMap.get(a.id)?.rank ?? 999) - (rankedMap.get(b.id)?.rank ?? 999);
+      if (filterParam === 'for-you') {
+        return (rankedMap.get(a.id)?.rank ?? 999) - (rankedMap.get(b.id)?.rank ?? 999);
+      }
+      return (Object.hasOwn(RECIPE_PHOTOS, b.id) ? 1 : 0) - (Object.hasOwn(RECIPE_PHOTOS, a.id) ? 1 : 0);
     });
 
   function setFilter(next: string) {

@@ -389,7 +389,7 @@ export function Cook() {
                     <ol className="cooking-steps">
                       {r.steps?.map((s, i) => (
                         <li key={`${r.id}-step-${i}`} className="step-item">
-                          <span className="step-badge">{i + 1}</span>
+                          <span className="step-badge">{String(i + 1).padStart(2, '0')}</span>
                           <p className="step-text">{s}</p>
                         </li>
                       ))}

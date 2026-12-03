@@ -20,6 +20,7 @@ import {LoadState, RecipeCard} from '../components';
 import {useResource, useStore} from '../context';
 import {getRecipeNutrition, OFFICE_LUNCH_OPTIONS, type OfficeLunchOption} from '../nutrition';
 import {RecipeVisual} from '../recipe-art';
+import {RECIPE_PHOTOS} from '../recipe-photos';
 import {ParallaxFrame, ScrollReveal} from '../reveal';
 import {
   getTasteProfile,
@@ -112,6 +113,15 @@ const CRAVE_GALLERY_DISHES = [
     tags: ['trứng', 'nhanh', 'eat-clean']
   }
 ];
+
+const WEEKEND_SHOWCASE_DISHES = [
+  {id: 'suon-xao-chua-ngot', name: 'Sườn xào chua ngọt', meta: '35 phút · Đậm đà đưa cơm', tag: 'Món mặn'},
+  {id: 'nem-ran-ha-noi', name: 'Nem rán Hà Nội', meta: '45 phút · Giòn rụm mâm cỗ', tag: 'Cuối tuần'},
+  {id: 'bun-cha-nuong', name: 'Bún chả nướng', meta: '40 phút · Than hoa dậy vị', tag: 'Bún phở'},
+  {id: 'vit-om-sau', name: 'Vịt om sấu', meta: '50 phút · Thanh chua khoai sọ', tag: 'Cuối tuần'},
+  {id: 'bo-luc-lac-ot-chuong', name: 'Bò lúc lắc ớt chuông', meta: '25 phút · Xào lửa lớn', tag: 'Món nhanh'},
+  {id: 'ga-nuong-mat-ong', name: 'Gà nướng mật ong', meta: '45 phút · Da giòn óng ả', tag: 'Tiệc nhỏ'}
+] as const;
 
 const QUICK_MOODS = [
   {icon: UtensilsCrossed, title: 'Ăn trưa ngoài', sub: 'Ý tưởng & tầm giá', to: '/assistant?mode=lunch'},
@@ -256,6 +266,16 @@ export function Home() {
                       }
                     />
                   )}
+                  {RECIPE_PHOTOS[dish.id]?.small && (
+                    <img
+                      src={RECIPE_PHOTOS[dish.id].small}
+                      alt=""
+                      aria-hidden="true"
+                      className="switcher-thumb"
+                      width={28}
+                      height={28}
+                    />
+                  )}
                   <span className="supper-switcher-label">{dish.shortTitle}</span>
                 </button>
               );
@@ -264,6 +284,20 @@ export function Home() {
         </div>
 
         <div className="table-experience">
+          <div className="spotlight-story-bars" aria-hidden="true">
+            {HERO_SPOTLIGHT_DISHES.map((dish, idx) => (
+              <span
+                key={dish.id}
+                className={
+                  idx === spotlightIdx
+                    ? 'story-bar is-active'
+                    : idx < spotlightIdx
+                      ? 'story-bar is-done'
+                      : 'story-bar'
+                }
+              />
+            ))}
+          </div>
           <span className="spotlight-corner-badge" aria-hidden="true">
             <Flame size={12} /> Gợi ý hôm nay
           </span>
@@ -357,6 +391,52 @@ export function Home() {
               <ArrowRight size={15} className="mood-arrow" aria-hidden="true" />
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="section weekend-reel-section" aria-labelledby="weekend-reel-title">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">
+              <Sparkles size={13} aria-hidden="true" />
+              <span>BỘ SƯU TẬP MỚI</span>
+            </span>
+            <h2 id="weekend-reel-title">Món ngon cuối tuần</h2>
+          </div>
+          <Link className="text-link" to="/recipes">
+            Xem tất cả <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="weekend-reel-track">
+          {WEEKEND_SHOWCASE_DISHES.map(dish => {
+            const photo = RECIPE_PHOTOS[dish.id];
+            return (
+              <Link
+                key={dish.id}
+                to={`/cook?ids=${dish.id}`}
+                className="weekend-reel-card"
+              >
+                <div className="weekend-reel-media">
+                  {photo ? (
+                    <img
+                      src={photo.small}
+                      alt={dish.name}
+                      width={photo.smallWidth}
+                      height={photo.height}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <RecipeVisual recipe={{id: dish.id, name: dish.name}} decorative />
+                  )}
+                  <span className="weekend-reel-badge">{dish.tag}</span>
+                </div>
+                <div className="weekend-reel-body">
+                  <strong>{dish.name}</strong>
+                  <span>{dish.meta}</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

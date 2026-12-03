@@ -177,9 +177,6 @@ export function RecipeCard({
             <span className="kcal-pill">~{nutrition.kcal} kcal</span>
           </div>
           <h3 className="recipe-title">{r.name}</h3>
-          <span className="recipe-action-link">
-            Xem công thức <ArrowRight size={14} aria-hidden="true" />
-          </span>
         </div>
       </Link>
       <button
