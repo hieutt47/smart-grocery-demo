@@ -19,7 +19,7 @@ import {money, trackEvent} from '../api';
 import {LoadState, RecipeCard} from '../components';
 import {useResource, useStore} from '../context';
 import {getRecipeNutrition, OFFICE_LUNCH_OPTIONS, type OfficeLunchOption} from '../nutrition';
-import {RecipePhotoCredit, RecipeVisual} from '../recipe-art';
+import {RecipeVisual} from '../recipe-art';
 import {ParallaxFrame, ScrollReveal} from '../reveal';
 import './home.css';
 import {
@@ -341,12 +341,6 @@ export function Home() {
             </div>
           </div>
         </div>
-
-        <div className="supper-credits">
-          {HERO_SPOTLIGHT_DISHES.map(dish => (
-            <RecipePhotoCredit key={dish.id} recipeId={dish.id} />
-          ))}
-        </div>
       </section>
 
       <section className="quick-moods-section" aria-labelledby="moods-title">
@@ -504,7 +498,6 @@ export function Home() {
               <div className="random-picker-thumb"><RecipeVisual recipe={displayedRecipe} className="recipe-photo-cover" decorative={true} /></div>
               <div className="random-picker-info">
                 <strong>{displayedRecipe.name}</strong>
-                <RecipePhotoCredit recipeId={displayedRecipe.id} />
                 <p className="small muted">{displayedRecipe.minutes} phút · ~{getRecipeNutrition(displayedRecipe.id).kcal} kcal tham khảo</p>
                 <div className="random-picker-actions">
                   <Link className="button secondary small-button" to={`/cook?ids=${displayedRecipe.id}`}><ChefHat size={16} aria-hidden="true" /><span>Xem cách nấu</span></Link>

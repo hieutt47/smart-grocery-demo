@@ -1,18 +1,6 @@
 import {useState} from 'react';
 import {RECIPE_PHOTOS} from './recipe-photos';
 
-export function RecipePhotoCredit({recipeId}: {recipeId: string}) {
-  const photo = Object.hasOwn(RECIPE_PHOTOS, recipeId) ? RECIPE_PHOTOS[recipeId] : undefined;
-  if (!photo || photo.isStudio) return null;
-  return (
-    <p className="recipe-photo-credit">
-      Ảnh: <a href={photo.attributionUrl || photo.source}>{photo.author}</a>
-      {' · '}<a href={photo.licenseUrl}>{photo.license}</a>
-      {' · '}Thu nhỏ, chuyển WebP và cắt khung hiển thị.
-    </p>
-  );
-}
-
 function inferDishEmoji(id: string): string {
   const k = id.toLowerCase();
   if (k.includes('salad')) return '🥗';

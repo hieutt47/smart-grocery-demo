@@ -6,7 +6,7 @@ import {useResource, useStore} from '../context';
 import {LoadState, PageTitle, PantryModal} from '../components';
 import {OFFICE_LUNCH_OPTIONS} from '../nutrition';
 import {getPantryStaples, subscribePantry} from '../pantry';
-import {RecipePhotoCredit, RecipeVisual} from '../recipe-art';
+import {RecipeVisual} from '../recipe-art';
 import {
   getTasteProfile,
   openTasteOnboarding,
@@ -487,7 +487,6 @@ export function Assistant() {
                         </div>
 
                         <div className="suggestion-info">
-                          {s.recipes[0] && <RecipePhotoCredit recipeId={s.recipes[0].id} />}
                           <div className="suggestion-header-row">
                             <h3 className="suggestion-title">{s.name}</h3>
                             <span className="suggestion-time-badge">

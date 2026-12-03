@@ -44,7 +44,7 @@ import {
   type PersonaId,
   type TasteProfile
 } from './taste';
-import {RecipePhotoCredit, RecipeVisual} from './recipe-art';
+import {RecipeVisual} from './recipe-art';
 import {
   ChiliIcon,
   CornIcon,
@@ -209,7 +209,6 @@ export function RecipeCard({recipe: r, matchReason, eager = false}: {recipe: Rec
           <span className="recipe-action-link">Xem công thức <ArrowRight size={15} aria-hidden="true" /></span>
         </div>
       </Link>
-      <RecipePhotoCredit recipeId={r.id} />
       <button
         type="button"
         className={`recipe-save-btn ${saved ? 'saved' : ''}`}

@@ -6,7 +6,7 @@ import {useStore} from '../context';
 import {LoadState, PantryModal, Quantity} from '../components';
 import {getRecipeNutrition} from '../nutrition';
 import {getPantryStaples, isStaple, subscribePantry} from '../pantry';
-import {RecipePhotoCredit, RecipeVisual} from '../recipe-art';
+import {RecipeVisual} from '../recipe-art';
 import {recordTasteSignal} from '../taste';
 import type {Quote, Recipe, Selection} from '../types';
 
@@ -195,7 +195,6 @@ export function Cook() {
             <div className="cook-single-hero">
               <div className="cook-single-art">
                 <RecipeVisual recipe={recipes[0]} eager />
-                <RecipePhotoCredit recipeId={recipes[0].id} />
               </div>
               <div className="cook-single-info">
                 <span className="eyebrow">
@@ -254,7 +253,6 @@ export function Cook() {
                       </div>
                       <div className="cook-cover-meta">
                         <h2>{r.name}</h2>
-                        <RecipePhotoCredit recipeId={r.id} />
                         <div className="cook-cover-tags">
                           <span className="cook-time-tag">
                             <Clock3 size={14} aria-hidden="true" />
