@@ -168,5 +168,93 @@ export const RECIPE_PHOTOS: Record<string, RecipePhotoEntry> = {
     large: new URL('./assets/recipes/canh-suon-cu-qua-960.jpg', import.meta.url).href,
     width: 960,
     height: 717
+  },
+  'ba-chi-rang-chay-canh': {
+    name: 'Ba chỉ rang cháy cạnh mắm tỏi',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/ba-chi-rang-chay-canh-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/ba-chi-rang-chay-canh-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'ga-rang-gung': {
+    name: 'Gà rang gừng',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/ga-rang-gung-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/ga-rang-gung-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'trung-chien-hanh': {
+    name: 'Trứng chiên hành',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/trung-chien-hanh-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/trung-chien-hanh-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'canh-cai-dau-hu': {
+    name: 'Canh cải đậu hũ',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/canh-cai-dau-hu-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/canh-cai-dau-hu-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'dau-hu-sot-ca': {
+    name: 'Đậu hũ sốt cà chua',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/dau-hu-sot-ca-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/dau-hu-sot-ca-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'ca-thu-kho': {
+    name: 'Cá thu kho gừng',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/ca-thu-kho-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/ca-thu-kho-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'thit-rang': {
+    name: 'Thịt heo rang gừng',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/thit-rang-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/thit-rang-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'canh-ca-trung': {
+    name: 'Canh cà chua trứng',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/canh-ca-trung-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/canh-ca-trung-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'salad-dua-leo': {
+    name: 'Salad dưa leo cà chua',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/salad-dua-leo-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/salad-dua-leo-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'mi-xao-rau': {
+    name: 'Mì xào rau củ',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/mi-xao-rau-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/mi-xao-rau-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'canh-chua-ca': {
+    name: 'Canh chua cá',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/canh-chua-ca-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/canh-chua-ca-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
   }
 };
