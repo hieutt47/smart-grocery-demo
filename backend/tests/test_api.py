@@ -334,6 +334,32 @@ def test_cookie_origin_and_rate_limit(system, monkeypatch):
     assert c.post("/api/v1/assistant/messages", json={"content": "100k"}).status_code == 200
 
 
+def test_capacitor_native_origin_and_header_session(system):
+    _, c, _ = system
+    c.cookies.clear()
+    native_headers = {"origin": "https://localhost", "sec-fetch-site": "cross-site"}
+    session_res = c.post("/api/v1/sessions", json={}, headers=native_headers)
+    assert session_res.status_code == 200
+    token = session_res.json().get("session_token")
+    assert isinstance(token, str) and len(token) > 10
+
+    c.cookies.clear()
+    msg_res = c.post(
+        "/api/v1/assistant/messages",
+        json={"content": "100k cho 2 nguoi"},
+        headers={**native_headers, "x-session-token": token},
+    )
+    assert msg_res.status_code == 200
+    assert (
+        c.post(
+            "/api/v1/assistant/messages",
+            json={"content": "100k"},
+            headers={"origin": "https://evil.example", "x-session-token": token},
+        ).status_code
+        == 403
+    )
+
+
 def test_expiry_cleanup_and_restart(system, tmp_path):
     app, c, clock = system
     token = c.cookies.get(COOKIE)

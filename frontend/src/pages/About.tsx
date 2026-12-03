@@ -101,7 +101,11 @@ export function About() {
       <section className="form-section">
         <h2>Quản lý dữ liệu phiên hiện tại</h2>
         <p className="muted small mb-4">
-          Nếu muốn làm mới lịch sử trò chuyện với trợ lý AI và danh sách món đã lưu trên thiết bị này, bạn có thể xóa dữ liệu phiên tại đây.
+          Nếu muốn làm mới lịch sử trò chuyện với trợ lý AI và danh sách món đã lưu trên thiết bị này, bạn có thể xóa dữ liệu phiên tại đây. Xem thêm{' '}
+          <Link to="/privacy" className="text-link inline-policy-link">
+            Chính sách bảo mật Bữa Nhà
+          </Link>
+          .
         </p>
         {!confirm ? (
           <button

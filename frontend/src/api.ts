@@ -1,14 +1,35 @@
+import {getApiBaseUrl, isNativeApp} from './native';
+
+const NATIVE_SESSION_KEY = 'bua_nha_native_session';
+
 export class ApiError extends Error {
   code: string;
   constructor(message: string, code: string) { super(message); this.code = code; }
 }
 
+function buildHeaders(hasBody: boolean): Record<string, string> {
+  const headers: Record<string, string> = hasBody ? {'Content-Type': 'application/json'} : {};
+  if (isNativeApp()) {
+    try {
+      const token = localStorage.getItem(NATIVE_SESSION_KEY);
+      if (token) headers['X-Session-Token'] = token;
+    } catch {
+      // ignore storage errors
+    }
+  }
+  return headers;
+}
+
 export async function api<T>(path: string, method = 'GET', body?: unknown, signal?: AbortSignal): Promise<T> {
+  const native = isNativeApp();
   let response: Response;
   try {
-    response = await fetch(`/api/v1${path}`, {
-      method, credentials: 'same-origin', headers: body !== undefined ? {'Content-Type': 'application/json'} : {},
-      body: body === undefined ? undefined : JSON.stringify(body), signal,
+    response = await fetch(`${getApiBaseUrl()}/api/v1${path}`, {
+      method,
+      credentials: native ? 'include' : 'same-origin',
+      headers: buildHeaders(body !== undefined),
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal
     });
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') throw error;
@@ -18,6 +39,17 @@ export async function api<T>(path: string, method = 'GET', body?: unknown, signa
   if (!response.ok) {
     if (data.code === 'SESSION_EXPIRED') window.dispatchEvent(new Event('session-expired'));
     throw new ApiError(data.message || 'Có lỗi xảy ra. Vui lòng thử lại.', data.code || 'SERVER_ERROR');
+  }
+  if (native) {
+    try {
+      if (path === '/sessions' && typeof data?.session_token === 'string') {
+        localStorage.setItem(NATIVE_SESSION_KEY, data.session_token);
+      } else if (path === '/session-data' && method === 'DELETE') {
+        localStorage.removeItem(NATIVE_SESSION_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
   }
   return data;
 }
@@ -29,10 +61,10 @@ export function trackEvent(
   eventName: 'assistant_ask' | 'random_pick' | 'group_pick' | 'share_click' | 'save_recipe' | 'copy_checklist',
   targetId?: string
 ): void {
-  void fetch('/api/v1/events', {
+  void fetch(`${getApiBaseUrl()}/api/v1/events`, {
     method: 'POST',
-    credentials: 'same-origin',
-    headers: {'Content-Type': 'application/json'},
+    credentials: isNativeApp() ? 'include' : 'same-origin',
+    headers: buildHeaders(true),
     body: JSON.stringify({event_name: eventName, target_id: targetId || null})
   }).catch(() => {});
 }

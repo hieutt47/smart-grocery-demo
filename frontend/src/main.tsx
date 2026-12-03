@@ -11,6 +11,8 @@ import {Assistant} from './pages/Assistant';
 import {Cook} from './pages/Cook';
 import {SavedRecipes} from './pages/Saved';
 import {About} from './pages/About';
+import {Privacy} from './pages/Privacy';
+import {setupNativeShell} from './native';
 import '@fontsource/playfair-display/500.css';
 import '@fontsource/playfair-display/600.css';
 import '@fontsource/playfair-display/700.css';
@@ -18,6 +20,7 @@ import '@fontsource/playfair-display/400-italic.css';
 import '@fontsource/playfair-display/600-italic.css';
 import './styles.css';
 import './pivot.css';
+import './app-polish.css';
 
 const NAVIGATION = [
   {to: '/', label: 'Trang chủ', icon: House},
@@ -67,10 +70,21 @@ function RecipeSearch() {
 function App() {
   const store = useStore();
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  useEffect(() => {
+    return setupNativeShell(() => {
+      if (location.pathname !== '/') {
+        navigate(-1);
+        return true;
+      }
+      return false;
+    });
+  }, [location.pathname, navigate]);
 
   return (
     <>
@@ -150,6 +164,7 @@ function App() {
             <Route path="/assistant" element={<Assistant />} />
             <Route path="/saved" element={<SavedRecipes />} />
             <Route path="/about" element={<About />} />
+            <Route path="/privacy" element={<Privacy />} />
             <Route path="/products/*" element={<Navigate to="/recipes" replace />} />
             <Route path="/cart" element={<Navigate to="/" replace />} />
             <Route path="/checkout" element={<Navigate to="/" replace />} />
@@ -178,9 +193,19 @@ function App() {
         <div>
           <span>Bữa Nhà — Trợ lý gợi ý ăn uống thông minh</span>
           <small className="muted">Phiên bản trải nghiệm dành cho dân văn phòng · Hoàn toàn miễn phí</small>
-          <Link to="/about">Giới thiệu & Quản lý phiên</Link>
+          <div className="footer-utility-links">
+            <Link to="/about">Giới thiệu &amp; Quản lý phiên</Link>
+            <Link to="/privacy">Chính sách bảo mật</Link>
+          </div>
         </div>
       </footer>
+
+      {/* Compact Mobile Utility Strip */}
+      <div className="mobile-app-footnote">
+        <Link to="/about">Về Bữa Nhà</Link>
+        <span aria-hidden="true">·</span>
+        <Link to="/privacy">Chính sách bảo mật</Link>
+      </div>
 
       {/* Mobile Bottom Navigation */}
       <nav className="mobile-nav" aria-label="Điều hướng điện thoại">

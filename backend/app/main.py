@@ -8,6 +8,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import delete, func, select, text
@@ -108,12 +109,14 @@ def create_app(database_url=None, clock=None):
         description="Sample data, rules-based assistant, simulated checkout and robot delivery. No payments.",
     )
     app.state.engine, app.state.factory, app.state.clock = engine, factory, now
-    origins = set(
-        os.getenv(
+    origins = {
+        o.strip().rstrip("/")
+        for o in os.getenv(
             "ALLOWED_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000",
+            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000,http://127.0.0.1:8000,https://localhost,http://localhost,capacitor://localhost",
         ).split(",")
-    )
+        if o.strip()
+    }
     if os.getenv("RENDER_EXTERNAL_URL"):
         origins.add(os.environ["RENDER_EXTERNAL_URL"].rstrip("/"))
     cleanup_at = [0]
@@ -125,7 +128,7 @@ def create_app(database_url=None, clock=None):
         if request.url.path.startswith("/api/") and request.method in {"POST", "PATCH", "DELETE", "PUT"}:
             origin = request.headers.get("origin")
             fetch_site = request.headers.get("sec-fetch-site")
-            if (origin and origin not in origins) or fetch_site == "cross-site":
+            if (origin and origin not in origins) or (not origin and fetch_site == "cross-site"):
                 return JSONResponse(
                     {"code": "ORIGIN_REJECTED", "message": "Nguồn yêu cầu không được chấp nhận."}, 403
                 )
@@ -159,6 +162,14 @@ def create_app(database_url=None, clock=None):
         )
         return response
 
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(origins),
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type", "X-Session-Token"],
+    )
+
     @app.exception_handler(DomainError)
     async def domain_error(request, exc):
         return JSONResponse({"code": exc.code, "message": exc.message}, status_code=exc.status)
@@ -187,8 +198,11 @@ def create_app(database_url=None, clock=None):
                 db.rollback()
                 raise
 
+    def _token(request: Request) -> str | None:
+        return request.cookies.get(COOKIE) or request.headers.get("x-session-token")
+
     def session(request: Request, db=Depends(database, scope="function")):
-        token = request.cookies.get(COOKIE)
+        token = _token(request)
         s = db.get(DemoSession, token) if token else None
         if not s or s.expires_at <= now():
             raise DomainError(
@@ -237,10 +251,10 @@ def create_app(database_url=None, clock=None):
     def start_session(
         body: SessionInput, request: Request, response: Response, db=Depends(database, scope="function")
     ):
-        token = request.cookies.get(COOKIE)
+        token = _token(request)
         existing = db.get(DemoSession, token) if token else None
         if existing and existing.expires_at > now() and not body.renew:
-            return {"expires_at": iso(existing.expires_at), "demo": True}
+            return {"expires_at": iso(existing.expires_at), "session_token": existing.id, "demo": True}
         if token and not body.renew:
             raise DomainError(
                 "SESSION_EXPIRED",
@@ -256,7 +270,7 @@ def create_app(database_url=None, clock=None):
         db.add(Cart(session_id=sid, version=0))
         secure = os.getenv("COOKIE_SECURE", "false").lower() == "true"
         response.set_cookie(COOKIE, sid, httponly=True, secure=secure, samesite="lax", path="/")
-        return {"expires_at": iso(now() + 86400), "demo": True}
+        return {"expires_at": iso(now() + 86400), "session_token": sid, "demo": True}
 
     @app.delete("/api/v1/session-data")
     def erase(response: Response, s=Depends(session), db=Depends(database, scope="function")):
@@ -529,7 +543,7 @@ def create_app(database_url=None, clock=None):
 
     @app.post("/api/v1/assistant/messages")
     def assistant(body: AssistantInput, request: Request):
-        token = request.cookies.get(COOKIE)
+        token = _token(request)
         if not token:
             raise DomainError("SESSION_REQUIRED", "Bắt đầu phiên demo để tiếp tục.", 401)
 

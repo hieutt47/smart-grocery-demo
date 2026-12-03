@@ -1,6 +1,7 @@
 import {createContext, useCallback, useContext, useEffect, useState} from 'react';
 import type {ReactNode} from 'react';
 import {api, trackEvent} from './api';
+import {getPublicBaseUrl, hapticLight, shareViaNative} from './native';
 import type {Cart} from './types';
 
 const EMPTY: Cart = {items: [], version: 0, total: 0, count: 0, delivery_fee: 0};
@@ -114,6 +115,7 @@ export function StoreProvider({children}: {children: ReactNode}) {
 
   const toggleSave = useCallback(
     (recipeId: string) => {
+      void hapticLight();
       setSavedIds(prev => {
         const exists = prev.includes(recipeId);
         const next = exists ? prev.filter(id => id !== recipeId) : [recipeId, ...prev];
@@ -135,8 +137,11 @@ export function StoreProvider({children}: {children: ReactNode}) {
   const shareItem = useCallback(
     async (title: string, text: string, path?: string) => {
       trackEvent('share_click', path);
-      const url = path ? `${window.location.origin}${path}` : window.location.href;
+      const url = path ? `${getPublicBaseUrl()}${path}` : window.location.href;
       const shareText = `${title}\n${text}\n${url}`;
+      if (await shareViaNative(title, text, url)) {
+        return;
+      }
       if (navigator.share) {
         try {
           await navigator.share({title, text, url});
