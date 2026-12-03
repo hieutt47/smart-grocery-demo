@@ -49,6 +49,18 @@ INGREDIENT_KCAL_PER_UNIT: dict[str, float] = {
     "watermelon": 0.3,
     "mango": 0.6,
     "yogurt": 65.0,
+    "pork-ribs": 2.6,
+    "duck": 2.4,
+    "red-tilapia": 1.15,
+    "frog": 0.75,
+    "pork-belly": 3.8,
+    "rice-paper": 320.0,
+    "wood-ear": 2.8,
+    "lemongrass": 0.99,
+    "bean-sprouts": 0.3,
+    "dracontomelon": 0.45,
+    "honey": 3.04,
+    "pho-sheets": 1.2,
 }
 
 

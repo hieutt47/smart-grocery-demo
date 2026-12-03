@@ -15,14 +15,14 @@ from backend.tests.conftest import add, order_body, place, quote_order
 def test_seed_and_public_access(system):
     app, c, _ = system
     c.cookies.clear()
-    assert len(c.get("/api/v1/products").json()) == 48
-    assert len(c.get("/api/v1/recipes").json()) == 60
-    assert len(c.get("/api/v1/meals").json()) == 12
+    assert len(c.get("/api/v1/products").json()) == 60
+    assert len(c.get("/api/v1/recipes").json()) == 72
+    assert len(c.get("/api/v1/meals").json()) == 16
     assert c.get("/api/v1/health").json()["assistant_mode"] == "rules"
     assert c.get("/api/v1/cart").status_code == 401
     with app.state.factory.begin() as db:
         seed(db)
-    assert len(c.get("/api/v1/products").json()) == 48
+    assert len(c.get("/api/v1/products").json()) == 60
 
 
 def test_analytics_events_and_summary(client):
@@ -347,7 +347,7 @@ def test_expiry_cleanup_and_restart(system, tmp_path):
     with TestClient(new_app) as fresh:
         fresh.cookies.set(COOKIE, token)
         assert fresh.get("/api/v1/cart").status_code == 401
-        assert len(fresh.get("/api/v1/products").json()) == 48
+        assert len(fresh.get("/api/v1/products").json()) == 60
         assert fresh.post("/api/v1/sessions", json={"renew": True}).status_code == 200
 
 
@@ -394,3 +394,18 @@ def test_session_is_committed_before_response_leaves_app(tmp_path):
     with TestClient(app) as client:
         assert client.post("/api/v1/sessions", json={}).status_code == 200
         assert client.get("/api/v1/cart").status_code == 200
+
+
+def test_weekend_recipes_and_web_manifest(client):
+    for rid in ("suon-xao-chua-ngot", "nem-ran-ha-noi", "ca-dieu-hong-hap-xi-dau"):
+        res = client.get(f"/api/v1/recipes/{rid}")
+        assert res.status_code == 200
+        assert "cuối tuần" in res.json()["tags"]
+
+    manifest = client.get("/manifest.webmanifest")
+    assert manifest.status_code == 200
+    assert manifest.json()["short_name"] == "Bữa Nhà"
+
+    icon = client.get("/icon.svg")
+    assert icon.status_code == 200
+    assert "<svg" in icon.text

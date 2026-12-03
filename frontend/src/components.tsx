@@ -80,11 +80,14 @@ const TAG_LABELS: Record<string, string> = {
   'gà': 'Món gà',
   'bò': 'Món bò',
   'heo': 'Món heo',
+  'vịt': 'Món vịt',
+  'ếch': 'Món ếch',
   'cá': 'Món cá',
   'tôm': 'Món tôm',
   'trứng': 'Món trứng',
   'đậu': 'Món đậu',
-  'mì': 'Món mì'
+  'mì': 'Món mì',
+  'cuối tuần': 'Cuối tuần'
 };
 
 const productPhotos: Record<string, string> = {

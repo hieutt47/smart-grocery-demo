@@ -64,7 +64,19 @@ export const RECIPE_NUTRITION: Record<string, NutritionEstimate> = {
   'khoai-tay-xao-thit-bam': {kcal: 380, label: 'Đủ năng lượng'},
   'bi-do-xao-toi': {kcal: 170, label: 'Nhẹ bụng'},
   'canh-dau-que-thit-bam': {kcal: 220, label: 'Nhẹ bụng'},
-  'cai-thia-sot-dau-hao': {kcal: 130, label: 'Eat clean', eatClean: true}
+  'cai-thia-sot-dau-hao': {kcal: 130, label: 'Eat clean', eatClean: true},
+  'suon-xao-chua-ngot': {kcal: 510, label: 'Đủ năng lượng'},
+  'nem-ran-ha-noi': {kcal: 490, label: 'Đủ năng lượng'},
+  'bun-cha-nuong': {kcal: 520, label: 'Đủ năng lượng'},
+  'vit-om-sau': {kcal: 460, label: 'Giàu đạm'},
+  'ca-dieu-hong-hap-xi-dau': {kcal: 310, label: 'Eat clean', eatClean: true},
+  'pho-cuon-thit-bo': {kcal: 360, label: 'Giàu đạm'},
+  'ech-rang-muoi-sa': {kcal: 340, label: 'Giàu đạm'},
+  'ech-xao-sa-ot': {kcal: 290, label: 'Giàu đạm', eatClean: true},
+  'bo-luc-lac-ot-chuong': {kcal: 370, label: 'Giàu đạm', eatClean: true},
+  'ga-nuong-mat-ong': {kcal: 430, label: 'Giàu đạm'},
+  'ba-chi-rang-chay-canh': {kcal: 530, label: 'Đủ năng lượng'},
+  'canh-suon-cu-qua': {kcal: 360, label: 'Đủ năng lượng'}
 };
 
 export function getRecipeNutrition(recipeId: string): NutritionEstimate {

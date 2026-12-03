@@ -72,16 +72,16 @@ HEALTH_NOTE_TO_CONDITION: dict[str, str] = {
 SYSTEM_INSTRUCTION = """Bạn là trợ lý tư vấn ăn uống thông minh và linh hoạt của Bữa Nhà — chuyên đồng hành cùng dân văn phòng trẻ và gia đình Việt.
 
 Bạn có 4 công cụ (tools) kết nối trực tiếp với kho dữ liệu thật:
-1. `search_catalog_recipes`: Tìm kiếm trong kho 60 công thức nấu ăn có sẵn (tự động loại trừ món dị ứng và món user không thích).
-2. `get_available_ingredients`: Xem danh sách 48 nguyên liệu/sản phẩm thật đang có trong kho (kèm giá, đơn vị, kcal/đơn vị, dị ứng).
-3. `build_custom_recipe`: Tự thiết kế một món ăn mới hoàn chỉnh CHỈ dùng `ingredient_id` thật từ `get_available_ingredients` khi kho 60 món chưa đáp ứng tốt (vd: tủ lạnh chỉ còn vài nguyên liệu lẻ, bệnh lý tim mạch/dạ dày/tiểu đường, phụ nữ mang thai, hoặc chế độ ăn đặc biệt).
+1. `search_catalog_recipes`: Tìm kiếm trong kho 72 công thức nấu ăn có sẵn (tự động loại trừ món dị ứng và món user không thích).
+2. `get_available_ingredients`: Xem danh sách 60 nguyên liệu/sản phẩm thật đang có trong kho (kèm giá, đơn vị, kcal/đơn vị, dị ứng).
+3. `build_custom_recipe`: Tự thiết kế một món ăn mới hoàn chỉnh CHỈ dùng `ingredient_id` thật từ `get_available_ingredients` khi kho 72 món chưa đáp ứng tốt (vd: tủ lạnh chỉ còn vài nguyên liệu lẻ, bệnh lý tim mạch/dạ dày/tiểu đường, phụ nữ mang thai, hoặc chế độ ăn đặc biệt).
 4. `search_office_lunch`: Tìm kiếm gợi ý **ăn trưa ngoài quán / đặt đồ văn phòng** (20 lựa chọn quen thuộc với giá, calo, tag nhẹ bụng/không buồn ngủ).
 
 Nguyên tắc vận hành:
 1. PHẢI đọc kỹ `TRÍ NHỚ DÀI HẠN (memory)`, `HỒ SƠ CÁ NHÂN HÓA (taste_profile)` và `Lịch sử hội thoại` để hiểu đúng đối tượng người dùng (Dân văn phòng bận rộn, Eat Clean giữ dáng, Tiết kiệm, hay Chăm sóc gia đình/bệnh lý) và chủ động gợi ý sát gu nhất ngay cả khi người dùng chỉ hỏi ngắn gọn như "Hôm nay ăn gì?".
 2. Nếu người dùng hỏi **kiến thức dinh dưỡng, mẹo nấu ăn, hỏi tại sao, hoặc trò chuyện tư vấn không yêu cầu chọn món** (vd: "Đau tim nên kiêng gì?", "Cách luộc ức gà không khô?"), hãy đặt `intent = "general"`, `selected_ids = []` và trả lời phân tích sâu sắc, chi tiết, dễ hiểu trong `message`.
 3. Nếu người dùng hỏi **ăn trưa ngoài / đi làm lười nấu / đặt cơm văn phòng**, đặt `intent = "office_lunch"`, gọi `search_office_lunch` và điền `selected_lunch_ids`.
-4. Nếu nhu cầu nấu ăn khớp với kho 60 món, chọn 2-3 mã ID đa dạng; khi gặp tình huống đặc thù (tủ lạnh còn đồ lẻ, bệnh lý, thai kỳ), gọi `get_available_ingredients` rồi `build_custom_recipe`.
+4. Nếu nhu cầu nấu ăn khớp với kho 72 món, chọn 2-3 mã ID đa dạng; khi gặp tình huống đặc thù (tủ lạnh còn đồ lẻ, bệnh lý, thai kỳ), gọi `get_available_ingredients` rồi `build_custom_recipe`.
 5. Nếu `intent = "meal"` (combo mâm cơm), `selected_ids` BẮT BUỘC chỉ chọn mã mâm cơm bắt đầu bằng `bua-`.
 6. ĐA DẠNG GỢI Ý: Kiểm tra `shown` và ưu tiên chọn món CHƯA xuất hiện trong `shown`.
 7. Cá nhân hóa lời giải thích qua trường `reasons`: Với mỗi ID trong `selected_ids`, hãy viết 1 câu ngắn gọn giải thích tại sao món đó lại hợp với đối tượng/khẩu vị/yêu cầu của người dùng.
@@ -108,7 +108,7 @@ Nguyên tắc vận hành:
 GEMINI_TOOLS = [
     {
         "name": "search_catalog_recipes",
-        "description": "Tìm kiếm công thức nấu ăn trong toàn bộ kho 60 món của Bữa Nhà theo từ khóa, thời gian, tag hoặc loại trừ nguyên liệu.",
+        "description": "Tìm kiếm công thức nấu ăn trong toàn bộ kho 72 món của Bữa Nhà theo từ khóa, thời gian, tag hoặc loại trừ nguyên liệu.",
         "parameters": {
             "type": "OBJECT",
             "properties": {
@@ -528,9 +528,9 @@ def sync_taste_into_memory(
             mem["allergies"].append("soy")
         extra_excluded.update(["tofu", "soy-sauce"])
     if "fish" in disliked:
-        extra_excluded.update(["fish", "basa-fish"])
+        extra_excluded.update(["fish", "basa-fish", "red-tilapia"])
     if "pork" in disliked:
-        extra_excluded.add("pork")
+        extra_excluded.update(["pork", "pork-ribs", "pork-belly"])
     if "spicy" in disliked:
         extra_excluded.add("chili")
 
@@ -559,7 +559,7 @@ def build_dynamic_candidates(db, content: str, ctx: dict[str, Any], limit: int =
     exclusions.update(memory["dislikes"])
     exclusions.update(disliked_ings)
     exclusions.update(taste_excluded)
-    if "fish" in exclusions or "basa-fish" in exclusions:
+    if "fish" in exclusions or "basa-fish" in exclusions or "red-tilapia" in exclusions:
         allergen_set.add("fish")
 
     pantry_set = set(str(x) for x in ctx.get("pantry", []))
@@ -1052,7 +1052,7 @@ class GeminiProvider:
 
         exclusions = set(ctx["excluded"])
         blocked_allergens = set(memory["allergies"])
-        if "fish" in exclusions or "basa-fish" in exclusions:
+        if "fish" in exclusions or "basa-fish" in exclusions or "red-tilapia" in exclusions:
             blocked_allergens.add("fish")
 
         pantry_set = set(str(x) for x in ctx.get("pantry", []))

@@ -153,7 +153,7 @@ test('recipe pagination resets for filters, search and browser history', async (
   await expect(page.locator('.recipe-card')).toHaveCount(12);
   await page.getByRole('button', {name: 'Tất cả món', exact: true}).click();
   await expect(page.locator('.recipe-card')).toHaveCount(12);
-  for (const count of [24, 36, 48, 60]) {
+  for (const count of [24, 36, 48, 60, 72]) {
     await page.getByRole('button', {name: 'Xem thêm 12 công thức', exact: true}).click();
     await expect(page.locator('.recipe-card')).toHaveCount(count);
   }

@@ -12,9 +12,9 @@ Implementation evidence date: 2026-10-17. UI Redesign V2 & Live Deployment compl
   - SPA bundle and assets: Served properly with HTTPS, CSP, and security headers.
   - Session lifecycle: `HttpOnly; Path=/; SameSite=lax; Secure` cookie issuance and explicit reset verified.
   - Core flows: 30 products catalog, recipe listing, cart mutations, checkout quote generation, order creation (`#D7907D60`), and simulation status verified live.
-- Backend: 53 pytest tests passed, including session commit-before-response regression, ownership, pricing, pack rounding, stale quotes, idempotency, scheduling and clock-based delivery. Ruff linter and formatter checks passed.
-- Frontend: ESLint clean (0 errors, 0 warnings), TypeScript (`tsc --noEmit`) clean, and production build (`npm run build`) succeeded without warnings.
-- Browser & E2E: 14 Playwright tests passed (7 scenarios each on Chromium Mobile Pixel 7 and Firefox Desktop 1280x800 across Journeys A, B, Reorder, Refresh, and Session Reset); runtime ~35 seconds.
+- Backend: **67 pytest tests passed** (24.36s on 2026-12-03), covering **60 products, 72 recipes, 16 meal sets**, weekend recipe quoting, `/manifest.webmanifest` + `/icon.svg` serving, session commit-before-response regression, ownership, pricing, pack rounding, stale quotes, idempotency, scheduling, assistant rules and clock-based delivery. Ruff lint and format checks passed on `backend/app` and repo test modules (`conftest.py`, `test_api.py`, `test_assistant.py`).
+- Frontend: ESLint clean (0 errors, 0 warnings), TypeScript (`tsc -b`) clean, and production build (`npm run build`) succeeded in 5.10s.
+- Browser & E2E: **22 Playwright tests passed** in 54.5s (11 scenarios each on Chromium Mobile Pixel 7 and Firefox Desktop across Home mobile-first layout, 72-recipe pagination & filters, onboarding personalization, gallery scroll reveal, Cook/Assistant/About flows, and Session Reset).
 - Responsive & Accessibility Metrics:
   - 0px horizontal overflow across all core pages (`/`, `/products`, `/recipes`, `/cook`, `/assistant`, `/cart`, `/checkout`, `/orders`, `/orders/:id`) at 360px and 390px viewports.
   - 100% WCAG 2.5.5 / 2.5.8 touch target compliance ($\ge 44\text{px}$ minimum clickable area on all buttons, quantity steppers, delete buttons, filter chips, and navigation links).

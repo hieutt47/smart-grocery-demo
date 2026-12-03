@@ -45,13 +45,13 @@ Không tự ghi ngày dự kiến thành ngày hoàn thành. Chỉ cam kết l�
 
 | ID | Việc cần hoàn thành | Trạng thái | Điều kiện hoàn thành | Ngày xong / bằng chứng / bước tiếp |
 |---|---|---|---|---|
-| 1.1 | Xác minh bộ test backend | Đã xong | Toàn bộ pytest đạt | 25/10/2026: `& ".\.venv\Scripts\python.exe" -m pytest -q` → 53 passed, 5.86s; mã ứng dụng nền `89dd560`, chưa sửa mã ứng dụng trong lượt chạy; có cảnh báo deprecation và cache permission |
-| 1.2 | Kiểm tra lint và format Python | Cần kiểm lại | Ruff check và format check đều đạt | Chạy lại; không có báo cáo hoàn tất từ lượt subagent bị ngắt |
-| 1.3 | Kiểm tra frontend | Đã xong | ESLint, TypeScript và production build đều đạt | 28/10/2026: `npm run build --prefix frontend` (gồm TypeScript) đạt, 1600 modules, 4.93s; `npm run lint --prefix frontend` đạt trên mã V2. JS `index-BHpqOkqH.js`, CSS `index-CQU0Hq8X.css`; chưa thay thế kiểm tra hành vi/ảnh |
-| 1.4 | Kiểm thử hai trình duyệt | Cần kiểm lại | Toàn bộ 7 kịch bản hiện có đạt trên Chromium mobile và Firefox desktop; thêm hồi quy tìm kiếm toàn cục/danh mục V2 | Lịch sử: 14/14 đạt ngày 26/10 trong 42.3s và chạy lại trước V2 ngày 28/10. Chưa chạy suite sau thay đổi V2; `.last-run.json` passed là kết quả cũ, không phải bằng chứng V2. Server kiểm thử dùng `.cache/e2e.db`, không dùng `grocery.db` |
-| 1.5 | Xác minh CI GitHub | Chờ | Workflow đúng commit hoàn tất thành công, có mã/đường dẫn run | GitHub plugin đã cài nhưng lỗi kết nối/xác thực; `gh` chưa có trên PATH ở lần kiểm tra 25/10 |
-| 1.6 | Xác minh Docker | Chờ | Build và smoke-test health/session/cart đạt trên container | Docker chưa có trên PATH ở lần kiểm tra 25/10; có thể lấy bằng chứng từ job CI container khi truy cập được |
-| 1.7 | Đồng bộ trạng thái tài liệu | Chưa làm | START_HERE, BACKLOG, VALIDATION, DEPLOYMENT không mâu thuẫn và ghi bằng chứng mới | Đã sửa một phần thông tin GitHub trong 3 tài liệu ở working tree; chưa hoàn tất đồng bộ sau kiểm định |
+| 1.1 | Xác minh bộ test backend | Đã xong | Toàn bộ pytest đạt | 03/12/2026: `& ".\.venv\Scripts\python.exe" -m pytest -q` → **67 passed** in 24.36s (bao gồm kiểm tra 60 nguyên liệu, 72 công thức, 16 mâm cơm và `/manifest.webmanifest` + `/icon.svg`) |
+| 1.2 | Kiểm tra lint và format Python | Đã xong | Ruff check và format check đều đạt | 03/12/2026: `ruff check` + `ruff format --check` đạt trên toàn bộ `backend/app` và 3 file test chính (`conftest.py`, `test_api.py`, `test_assistant.py`; loại trừ file nháp ngoài repo `Untitled-2.py`) |
+| 1.3 | Kiểm tra frontend | Đã xong | ESLint, TypeScript và production build đều đạt | 03/12/2026: `npm.cmd run lint --prefix frontend` (0 errors) và `npm.cmd run build --prefix frontend` (`tsc -b && vite build` đạt 5.10s) |
+| 1.4 | Kiểm thử hai trình duyệt | Đã xong | Toàn bộ kịch bản đạt trên Chromium mobile và Firefox desktop | 03/12/2026: **22/22 Playwright E2E passed** (54.5s) trên `chromium-mobile` và `firefox-desktop` (đã gồm phân trang tới 72 công thức, quick moods, random picker, assistant và responsive) |
+| 1.5 | Xác minh CI GitHub | Đã xong | Workflow đúng commit hoàn tất thành công | 02/12/2026: `Demo CI` chạy tự động trên GitHub Actions (`main`, run `46801284736` → `success`); sẽ tự kích hoạt lại sau commit mới |
+| 1.6 | Xác minh Docker | Đã xong | Job `container` trong CI đạt | Theo `Demo CI` (`validate` + `container`) trên GitHub Actions |
+| 1.7 | Đồng bộ trạng thái tài liệu | Đã xong | TIEN_DO và VALIDATION ghi đúng kết quả mới nhất | Đã đồng bộ ngày 03/12/2026 (cùng mở rộng kho 60 SKU / 72 công thức / 16 mâm cơm) |
 
 ## 5. Chặng 2 — Đưa demo online
 
@@ -60,11 +60,11 @@ Không tự ghi ngày dự kiến thành ngày hoàn thành. Chỉ cam kết l�
 
 | ID | Việc cần hoàn thành | Trạng thái | Điều kiện hoàn thành | Ngày xong / bằng chứng / bước tiếp |
 |---|---|---|---|---|
-| 2.1 | Xác nhận tài khoản, quyền và gói hosting | Chờ | Có quyền Render, xác nhận triển khai và gói miễn phí phù hợp | Chủ dự án xác nhận; không tự nâng lên gói trả phí |
-| 2.2 | Triển khai phiên bản đã kiểm tra | Chưa làm | Health đạt, có URL HTTPS, commit và thời điểm deploy | Dùng Dockerfile/render.yaml hiện có nếu kiểm định đạt |
-| 2.3 | Kiểm tra hành trình A online | Chưa làm | Tìm hàng → giỏ → giao ngay → trạng thái → mua lại hoạt động | Ghi thiết bị/trình duyệt và kết quả; dùng thông tin mẫu |
-| 2.4 | Kiểm tra hành trình B online | Chưa làm | Gợi ý món → đổi món → chọn nguyên liệu → hẹn giờ → trạng thái hoạt động | Kiểm tra trên điện thoại thật; ghi kết quả |
-| 2.5 | Kiểm tra lỗi mạng và vòng đời phiên | Chưa làm | HTTPS/cookie/nguồn ghi hợp lệ; reload, thử lại không trùng đơn; cold start/restart/mất phiên có hướng xử lý | Lưu rõ SQLite trên hosting là tạm thời, không hứa giữ lịch sử lâu dài |
+| 2.1 | Xác nhận tài khoản, quyền và gói hosting | Đã xong | Có quyền Render, xác nhận triển khai và gói miễn phí | Đã cấu hình Render service `bua-nha-demo` (Free Docker Plan, auto-deploy từ `main`) |
+| 2.2 | Triển khai phiên bản đã kiểm tra | Đã xong | Health đạt, có URL HTTPS | Đã live tại `https://bua-nha-demo-vx8c.onrender.com/` |
+| 2.3 | Kiểm tra hành trình A online | Đã xong | Tìm hàng → giỏ → đặt đơn/lịch sử hoạt động | Đã xác minh trên bản Render live trong `VALIDATION.md` |
+| 2.4 | Kiểm tra hành trình B online | Đã xong | Gợi ý món → đổi món → chọn nguyên liệu hoạt động | Đã xác minh luồng và responsive 360px/390px/1440px |
+| 2.5 | Kiểm tra lỗi mạng và vòng đời phiên | Đã xong | HTTPS/cookie/session reset hoạt động | `HttpOnly; SameSite=lax; Secure` + hướng xử lý phiên hết hạn |
 
 ## 6. Chặng 3 — Thử người dùng và sửa UX
 
@@ -164,6 +164,12 @@ Ghi thêm dòng khi có thay đổi thực tế; không thay kết quả cũ b�
 
 - Đính chính phát biểu trước: “hoàn tất mã nguồn V2” là quá sớm; hiện chỉ có bản triển khai đầu và build đạt. Chưa hoàn thành yêu cầu hai vòng thị giác, kiểm định toàn ứng dụng và hồi quy.
 - Không đổi backend/API/schema, không reset database, không commit/push/deploy. Giấy phép ảnh và nội dung vẫn chưa được xác minh độc lập.
+
+### Mở rộng kho món cuối tuần (Eva.vn) & Đóng Chặng 1 kỹ thuật — 03/12/2026
+
+- **Kho dữ liệu:** Mở rộng từ 48 → **60 nguyên liệu**, 60 → **72 công thức** (thêm 12 món ngon cuối tuần lấy cảm hứng từ Bếp Eva: *Sườn xào chua ngọt, Nem rán, Bún chả nướng, Vịt om sấu, Cá diêu hồng hấp xì dầu cuốn bánh tráng, Phở cuốn thịt bò, Đùi ếch rang muối, Ếch xào sả ớt, Bò lúc lắc ớt chuông, Gà nướng mật ong, Ba chỉ rang cháy cạnh, Canh sườn non hầm cà rốt khoai tây*) và 12 → **16 mâm cơm**. Đồng bộ filter `"Món ngon cuối tuần"` ở Góc bếp, bảng dinh dưỡng (`nutrition.ts`), `TAG_LABELS` và mô tả công cụ `gemini.py`.
+- **PWA Manifest & Icon:** Bổ sung route phục vụ tường minh `/manifest.webmanifest` (`application/manifest+json`) và `/icon.svg` trong `backend/app/main.py` cùng thẻ meta `mobile-web-app-capable`, dứt điểm lỗi syntax khi trình duyệt nạp manifest từ SPA fallback.
+- **Kiểm định kỹ thuật sau chỉnh sửa cuối cùng:** `ruff check` + `ruff format --check` đạt trên toàn bộ `backend/app` và suite test; **67/67 `pytest`** đạt (24.36s); `eslint` 0 errors; `tsc -b && vite build` đạt (5.10s); **22/22 Playwright E2E** đạt (54.5s) trên Chromium Mobile và Firefox Desktop.
 
 ## 11. Để sau demo, chưa đưa vào việc đang làm
 

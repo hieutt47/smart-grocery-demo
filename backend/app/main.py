@@ -629,8 +629,25 @@ def create_app(database_url=None, clock=None):
 
     # The same origin serves the built React app. Unknown API paths remain JSON 404s.
     static_dir = ROOT / "frontend/dist"
+    public_dir = ROOT / "frontend/public"
     if (static_dir / "assets").exists():
         app.mount("/assets", StaticFiles(directory=static_dir / "assets"), name="assets")
+
+    @app.get("/manifest.webmanifest", include_in_schema=False)
+    def web_manifest():
+        for base in (static_dir, public_dir):
+            candidate = base / "manifest.webmanifest"
+            if candidate.exists():
+                return FileResponse(candidate, media_type="application/manifest+json")
+        raise DomainError("NOT_FOUND", "Không tìm thấy manifest.", 404)
+
+    @app.get("/icon.svg", include_in_schema=False)
+    def app_icon():
+        for base in (static_dir, public_dir):
+            candidate = base / "icon.svg"
+            if candidate.exists():
+                return FileResponse(candidate, media_type="image/svg+xml")
+        raise DomainError("NOT_FOUND", "Không tìm thấy biểu tượng.", 404)
 
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):

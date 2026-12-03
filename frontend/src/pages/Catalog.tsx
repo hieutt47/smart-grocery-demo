@@ -194,6 +194,7 @@ export function ProductDetail() {
 
 const RECIPE_CATEGORIES = [
   {id: 'all', label: 'Tất cả món'},
+  {id: 'cuoi-tuan', label: 'Món ngon cuối tuần'},
   {id: 'for-you', label: '✨ Hợp gu của bạn'},
   {id: 'nhanh', label: 'Nhanh gọn (≤ 20 phút)'},
   {id: 'eat-clean', label: 'Eat clean · Ít dầu'},
@@ -238,8 +239,9 @@ export function Recipes() {
       if (!matchesQuery) return false;
       if (filterParam === 'for-you') return rankedMap.has(r.id);
       if (filterParam === 'all') return true;
+      if (filterParam === 'cuoi-tuan') return r.tags?.includes('cuối tuần');
       if (filterParam === 'eat-clean') return !!getRecipeNutrition(r.id).eatClean;
-      if (filterParam === 'man') return r.tags?.some(t => ['món mặn', 'gà', 'bò', 'thịt', 'cá'].includes(t));
+      if (filterParam === 'man') return r.tags?.some(t => ['món mặn', 'gà', 'bò', 'heo', 'thịt', 'cá', 'vịt', 'ếch'].includes(t));
       if (filterParam === 'canh') return r.tags?.includes('canh');
       if (filterParam === 'rau') return r.tags?.includes('rau') || r.name.toLowerCase().includes('rau') || r.name.toLowerCase().includes('salad');
       if (filterParam === 'nhanh') return r.minutes <= 20;

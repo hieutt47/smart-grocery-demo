@@ -4,8 +4,8 @@
   "description": "Gợi ý bữa trưa văn phòng, nấu nhanh 15 phút, eat clean và checklist đi chợ thông minh.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fcfcf8",
-  "theme_color": "#285d44",
+  "background_color": "#f7f6f2",
+  "theme_color": "#14533c",
   "orientation": "portrait",
   "icons": [
     {

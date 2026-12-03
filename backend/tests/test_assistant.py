@@ -177,7 +177,7 @@ def test_agent_tools_search_and_ingredients(system):
     app, _, _ = system
     with app.state.factory.begin() as db:
         ings = tool_get_available_ingredients(db)
-        assert ings["count"] == 48
+        assert ings["count"] == 60
         found = tool_search_catalog_recipes(db, query="uc ga", max_minutes=20)
         assert found["count"] >= 1
         assert all(r["minutes"] <= 20 for r in found["recipes"])

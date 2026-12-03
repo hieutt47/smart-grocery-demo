@@ -377,7 +377,7 @@ export function Home() {
             <h2 id="crave-title">Món ngon nhìn là muốn vào bếp</h2>
           </div>
           <Link className="text-link crave-see-all" to="/recipes">
-            Kho 60 món <ArrowRight size={15} aria-hidden="true" />
+            Kho {allRecipes.length || 72} món <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
 
