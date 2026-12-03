@@ -256,5 +256,125 @@ export const RECIPE_PHOTOS: Record<string, RecipePhotoEntry> = {
     large: new URL('./assets/recipes/canh-chua-ca-960.jpg', import.meta.url).href,
     width: 960,
     height: 717
+  },
+  'bo-xao-rau-muong': {
+    name: 'Bò xào rau muống',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/bo-xao-rau-muong-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/bo-xao-rau-muong-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'thit-heo-xao-chua-ngot': {
+    name: 'Thịt heo xào chua ngọt',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/thit-heo-xao-chua-ngot-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/thit-heo-xao-chua-ngot-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'canh-cai-thit-bam': {
+    name: 'Canh cải thịt băm',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/canh-cai-thit-bam-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/canh-cai-thit-bam-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'dau-hu-chien-gion': {
+    name: 'Đậu hũ chiên giòn',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/dau-hu-chien-gion-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/dau-hu-chien-gion-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'ga-xao-nam': {
+    name: 'Gà xào nấm tươi',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/ga-xao-nam-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/ga-xao-nam-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'canh-khoai-tay-thit': {
+    name: 'Canh khoai tây hầm thịt',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/canh-khoai-tay-thit-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/canh-khoai-tay-thit-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'salad-uc-ga-bo': {
+    name: 'Salad ức gà quả bơ',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/salad-uc-ga-bo-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/salad-uc-ga-bo-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'bo-xao-bong-cai': {
+    name: 'Thịt bò xào bông cải xanh',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/bo-xao-bong-cai-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/bo-xao-bong-cai-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'tom-xao-dau-que': {
+    name: 'Tôm xào đậu que giòn ngọt',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/tom-xao-dau-que-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/tom-xao-dau-que-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'ga-xao-ot-chuong': {
+    name: 'Ức gà xào ớt chuông',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/ga-xao-ot-chuong-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/ga-xao-ot-chuong-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'salad-trung-bo': {
+    name: 'Salad trứng gà quả bơ',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/salad-trung-bo-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/salad-trung-bo-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'yen-mach-trung-bo': {
+    name: 'Yến mạch mặn trứng ốp bơ',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/yen-mach-trung-bo-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/yen-mach-trung-bo-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'dau-hu-hap-xi-dau': {
+    name: 'Đậu hũ non hấp xì dầu gừng',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/dau-hu-hap-xi-dau-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/dau-hu-hap-xi-dau-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'canh-bong-cai-thit-bam': {
+    name: 'Canh bông cải xanh thịt băm',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/canh-bong-cai-thit-bam-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/canh-bong-cai-thit-bam-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
+  },
+  'mien-tron-bo': {
+    name: 'Miến trộn thịt bò rau cải',
+    smallWidth: 480,
+    small: new URL('./assets/recipes/mien-tron-bo-480.jpg', import.meta.url).href,
+    large: new URL('./assets/recipes/mien-tron-bo-960.jpg', import.meta.url).href,
+    width: 960,
+    height: 717
   }
 };
