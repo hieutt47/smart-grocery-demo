@@ -19,6 +19,14 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(254, 240, 200, 0.68) 0%, transparent 38%),
+    radial-gradient(circle at 88% 10%, rgba(167, 243, 208, 0.56) 0%, transparent 42%),
+    radial-gradient(circle at 50% 48%, rgba(209, 250, 229, 0.36) 0%, transparent 52%),
+    radial-gradient(circle at 85% 88%, rgba(254, 243, 199, 0.44) 0%, transparent 40%),
+    radial-gradient(rgba(13, 38, 27, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -424,7 +432,7 @@ main#main.container {
   background: var(--glass-light);
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border-bottom: 1px solid rgba(20, 18, 16, 0.08);
+  border-bottom: 1px solid rgba(13, 38, 27, 0.09);
 }
 
 .commerce-masthead {
@@ -451,9 +459,9 @@ main#main.container {
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: var(--surface-obsidian);
+  background: linear-gradient(135deg, #0d261b 0%, #15803d 100%);
   color: var(--accent-vivid);
-  box-shadow: var(--shadow-xs);
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.24);
 }
 
 .brand-text {
@@ -487,7 +495,7 @@ main#main.container {
   gap: 4px;
   padding: 4px;
   border-radius: var(--radius-pill);
-  background: var(--surface-muted);
+  background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--line);
   flex-shrink: 0;
 }
@@ -532,7 +540,7 @@ main#main.container {
   min-height: 40px;
   padding: 0 6px 0 13px;
   border-radius: var(--radius-pill);
-  background: var(--surface-muted);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid var(--line);
   gap: 4px;
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
@@ -697,7 +705,7 @@ main#main.container {
     background: var(--glass-dark);
     backdrop-filter: blur(22px) saturate(165%);
     -webkit-backdrop-filter: blur(22px) saturate(165%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(74, 222, 128, 0.24);
     box-shadow: var(--shadow-dock);
   }
 
@@ -750,9 +758,9 @@ main#main.container {
   }
 
   .mobile-nav a.active {
-    background: var(--accent);
+    background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(212, 63, 23, 0.42);
+    box-shadow: 0 4px 14px rgba(21, 128, 61, 0.45);
   }
 
   main#main.container {
@@ -863,6 +871,7 @@ main#main.container {
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--surface-muted);
+  box-shadow: 0 10px 26px rgba(13, 38, 27, 0.10);
 }
 
 .recipe-art-wrap {
@@ -926,9 +935,9 @@ main#main.container {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(20, 18, 16, 0.06);
-  box-shadow: 0 8px 22px rgba(20, 18, 16, 0.08);
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(13, 38, 27, 0.08);
+  box-shadow: 0 8px 22px rgba(13, 38, 27, 0.09);
 }
 
 .recipe-plate-inner {
@@ -937,7 +946,7 @@ main#main.container {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 1.5px dashed rgba(212, 63, 23, 0.28);
+  border: 1.5px dashed rgba(21, 128, 61, 0.30);
   color: var(--ink-strong);
 }
 
@@ -948,7 +957,7 @@ main#main.container {
   z-index: 2;
   padding: 5px 11px;
   border-radius: var(--radius-pill);
-  background: rgba(20, 18, 16, 0.72);
+  background: rgba(13, 38, 27, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: #ffffff;
@@ -1384,7 +1393,9 @@ main#main.container {
 .site-footer {
   margin-top: auto;
   border-top: 1px solid var(--line);
-  background: var(--surface-muted);
+  background: rgba(235, 242, 236, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 32px max(20px, calc((100% - var(--container-max)) / 2));
   display: flex;
   flex-wrap: wrap;

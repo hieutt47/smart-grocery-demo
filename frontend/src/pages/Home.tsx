@@ -214,6 +214,36 @@ export function Home() {
   return (
     <div className="home-page home-clarity supper-home">
       <section className="home-intro table-hero" aria-labelledby="hero-title">
+        <div className="hero-atmosphere" aria-hidden="true">
+          <span className="hero-orb hero-orb-green" />
+          <span className="hero-orb hero-orb-sun" />
+          <svg className="hero-botanical-art" viewBox="0 0 320 320" fill="none">
+            <path
+              d="M278 24C214 34 158 76 132 146C108 210 120 264 146 300"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+            <path
+              d="M148 118C186 122 228 106 254 74C212 72 172 86 148 118Z"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M132 178C178 184 226 164 256 126C208 124 164 142 132 178Z"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M126 238C174 242 216 220 242 184C198 184 156 202 126 238Z"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
         <div className="supper-copy">
           <div className="hero-top-meta">
             <span className="hero-greeting-pill">{greeting}</span>

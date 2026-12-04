@@ -71,14 +71,69 @@
 }
 
 .home-intro.table-hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
   align-items: center;
   gap: clamp(24px, 4vw, 52px);
-  padding-top: 8px;
+  padding: clamp(24px, 3.6vw, 40px);
+  border-radius: 36px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(234, 247, 238, 0.80) 56%,
+    rgba(254, 249, 232, 0.76) 100%
+  );
+  border: 1px solid rgba(21, 128, 61, 0.14);
+  box-shadow: 0 20px 54px rgba(13, 38, 27, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+}
+
+.hero-orb-green {
+  width: 320px;
+  height: 320px;
+  top: -110px;
+  left: -80px;
+  background: rgba(74, 222, 128, 0.24);
+}
+
+.hero-orb-sun {
+  width: 280px;
+  height: 280px;
+  bottom: -90px;
+  right: 36%;
+  background: rgba(251, 191, 36, 0.22);
+}
+
+.hero-botanical-art {
+  position: absolute;
+  top: -12px;
+  left: 34%;
+  width: 280px;
+  height: 280px;
+  color: rgba(21, 128, 61, 0.16);
+  transform: rotate(-8deg);
 }
 
 .supper-copy {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -241,6 +296,7 @@
 /* Spotlight Stage */
 .table-experience {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-2xl);
@@ -286,10 +342,10 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(20, 18, 16, 0.74);
+  background: rgba(13, 38, 27, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.28);
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
@@ -336,9 +392,9 @@
   pointer-events: none;
   background: linear-gradient(
     to top,
-    rgba(20, 18, 16, 0.86) 0%,
-    rgba(20, 18, 16, 0.25) 42%,
-    rgba(20, 18, 16, 0.1) 100%
+    rgba(13, 38, 27, 0.86) 0%,
+    rgba(13, 38, 27, 0.22) 42%,
+    rgba(13, 38, 27, 0.08) 100%
   );
 }
 
@@ -351,10 +407,10 @@
   justify-content: space-between;
   gap: 14px 18px;
   padding: 16px 20px 18px;
-  background: rgba(20, 18, 16, 0.9);
+  background: rgba(13, 38, 27, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(74, 222, 128, 0.18);
   color: #ffffff;
 }
 
@@ -434,13 +490,23 @@
 }
 
 .supper-dish-note a:hover {
-  background: var(--accent-vivid);
+  background: var(--accent-hover);
 }
 
 @media (max-width: 960px) {
   .home-intro.table-hero {
     grid-template-columns: 1fr;
     gap: 24px;
+    padding: 20px;
+    border-radius: 28px;
+  }
+
+  .hero-botanical-art {
+    left: auto;
+    right: -40px;
+    top: -20px;
+    width: 220px;
+    height: 220px;
   }
 
   #hero-title {
@@ -471,10 +537,13 @@
   gap: 12px;
   padding: 14px 16px;
   border-radius: var(--radius-lg);
-  background: var(--surface-muted);
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(21, 128, 61, 0.13);
   text-decoration: none;
   color: var(--ink-strong);
+  box-shadow: var(--shadow-xs);
   transition: background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
@@ -546,10 +615,15 @@
   }
 }
 
-/* Món Ngon Cuối Tuần Studio Showcase Reel */
+/* Món Ngon Cuối Tuần Studio Showcase Reel (Soft Botanical Mint Ribbon) */
 .weekend-reel-section {
   display: flex;
   flex-direction: column;
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(180deg, rgba(226, 243, 232, 0.74) 0%, rgba(255, 255, 255, 0.78) 100%);
+  border: 1px solid rgba(21, 128, 61, 0.14);
+  box-shadow: var(--shadow-sm);
 }
 
 .weekend-reel-track {
@@ -604,7 +678,7 @@
   gap: 4px;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(20, 18, 16, 0.78);
+  background: rgba(13, 38, 27, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #ffffff;
@@ -683,9 +757,9 @@
   z-index: 1;
   background: linear-gradient(
     to top,
-    rgba(20, 18, 16, 0.92) 0%,
-    rgba(20, 18, 16, 0.34) 52%,
-    rgba(20, 18, 16, 0.08) 100%
+    rgba(13, 38, 27, 0.92) 0%,
+    rgba(13, 38, 27, 0.34) 52%,
+    rgba(13, 38, 27, 0.08) 100%
   );
 }
 
@@ -699,7 +773,7 @@
   gap: 4px;
   padding: 5px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(20, 18, 16, 0.74);
+  background: rgba(13, 38, 27, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #ffffff;
@@ -818,13 +892,15 @@
   }
 }
 
-/* Dark Obsidian AI Concierge Feature Card */
+/* Midnight Botanical Forest AI Concierge Feature Card */
 .crave-ai-strip {
   position: relative;
   border-radius: var(--radius-2xl);
   padding: clamp(24px, 4vw, 40px);
-  background: radial-gradient(circle at 92% 15%, rgba(232, 76, 34, 0.24), transparent 44%),
-    var(--surface-obsidian);
+  background:
+    radial-gradient(circle at 90% 15%, rgba(74, 222, 128, 0.24), transparent 44%),
+    radial-gradient(circle at 12% 92%, rgba(245, 158, 11, 0.16), transparent 42%),
+    linear-gradient(135deg, #0d261b 0%, #133928 100%);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -1017,7 +1093,9 @@
   gap: 12px 18px;
   padding: 14px 18px;
   border-radius: var(--radius-lg);
-  background: var(--surface-muted);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--line);
 }
 
@@ -1103,8 +1181,11 @@
   align-items: center;
   padding: 20px;
   border-radius: var(--radius-2xl);
-  background: var(--surface-muted);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
 }
 
 .cook-single-art {
@@ -1580,8 +1661,11 @@
   gap: 16px;
   padding: 22px;
   border-radius: var(--radius-2xl);
-  background: var(--surface-muted);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
 }
 
 .assistant-orb-wrapper {
@@ -2073,8 +2157,11 @@
   gap: 16px;
   padding: 24px;
   border-radius: var(--radius-2xl);
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
 }
 
 .about-facts-grid {

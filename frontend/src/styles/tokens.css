@@ -1,48 +1,52 @@
 /* ==========================================================================
-   Bữa Nhà — Editorial Liquid Glass & Culinary Bento Design System Tokens
-   Porcelain Canvas · Editorial Obsidian Ink · Flame Vermilion Accent
+   Bữa Nhà — Botanical Sunlight & Herbal Liquid Glass Design System Tokens
+   Sunlit Sage Canvas · Midnight Botanical Forest Ink · Fresh Herb Emerald
    Fonts: Self-hosted Playfair Display & Be Vietnam Pro (CSP-safe)
    ========================================================================== */
 
 /* Fonts loaded locally via @fontsource/playfair-display & @fontsource/be-vietnam-pro in main.tsx */
 
 :root {
-  /* Core Surfaces — Pure Luminous Porcelain & Warm Stone */
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-muted: #f6f5f2;
-  --surface-elevated: #fbfaf8;
-  --surface-obsidian: #141210;
-  --surface-obsidian-soft: #1f1c19;
-  --glass-light: rgba(255, 255, 255, 0.78);
-  --glass-dark: rgba(20, 18, 16, 0.88);
-  --glass-scrim: rgba(20, 18, 16, 0.56);
+  /* Core Surfaces — Sunlit Sage-Linen & Frosted Herbal Glass */
+  --bg: #f3f7f3;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #ffffff;
+  --surface-muted: #ebf2ec;
+  --surface-elevated: #f8fbf8;
+  --surface-obsidian: #0d261b;
+  --surface-obsidian-soft: #143627;
+  --glass-light: rgba(243, 247, 243, 0.82);
+  --glass-card: rgba(255, 255, 255, 0.80);
+  --glass-dark: rgba(13, 38, 27, 0.90);
+  --glass-scrim: rgba(13, 38, 27, 0.58);
 
   /* Ink & Typography Hierarchy */
-  --ink: #141210;
-  --ink-strong: #141210;
-  --ink-secondary: #544e48;
-  --ink-muted: #766f68;
+  --ink: #12241b;
+  --ink-strong: #0d261b;
+  --ink-secondary: #3f574a;
+  --ink-muted: #5d7366;
   --ink-on-dark: #ffffff;
-  --ink-on-dark-muted: rgba(255, 255, 255, 0.74);
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.78);
 
-  /* Brand & Culinary Accents (WCAG AA compliant on Porcelain) */
-  --accent: #d43f17;
-  --accent-hover: #b8330f;
-  --accent-vivid: #e84c22;
-  --accent-soft: #fff2ed;
-  --accent-border: rgba(212, 63, 23, 0.24);
-  --emerald: #059669;
-  --emerald-soft: #ecfdf5;
+  /* Primary Botanical Green & Culinary Accents (WCAG AA compliant) */
+  --accent: #15803d;
+  --accent-hover: #166534;
+  --accent-vivid: #4ade80;
+  --accent-soft: #e6f6ec;
+  --accent-border: rgba(21, 128, 61, 0.26);
+  --emerald: #15803d;
+  --emerald-soft: #dcfce7;
+  --citrus: #d97706;
+  --citrus-soft: #fef3c7;
   --amber: #d97706;
   --amber-soft: #fef3c7;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
 
-  /* Borders & Dividers */
-  --line: #eae7e1;
-  --line-strong: #d8d3ca;
-  --line-glass: rgba(255, 255, 255, 0.22);
+  /* Borders & Botanical Dividers */
+  --line: #d8e5db;
+  --line-strong: #bfd4c4;
+  --line-glass: rgba(255, 255, 255, 0.28);
 
   /* Typography */
   --font-display: "Playfair Display", Georgia, serif;
@@ -67,13 +71,13 @@
   --radius-2xl: 28px;
   --radius-pill: 999px;
 
-  /* Ambient & Liquid Glass Shadows */
-  --shadow-xs: 0 1px 2px rgba(20, 18, 16, 0.04);
-  --shadow-sm: 0 4px 14px rgba(20, 18, 16, 0.06);
-  --shadow-md: 0 12px 30px rgba(20, 18, 16, 0.08);
-  --shadow-lg: 0 22px 52px rgba(20, 18, 16, 0.14);
-  --shadow-dock: 0 16px 38px rgba(20, 18, 16, 0.28);
-  --shadow-accent: 0 10px 24px rgba(212, 63, 23, 0.26);
+  /* Ambient & Herbal Glass Shadows */
+  --shadow-xs: 0 1px 2px rgba(13, 38, 27, 0.05);
+  --shadow-sm: 0 4px 16px rgba(13, 38, 27, 0.07);
+  --shadow-md: 0 12px 32px rgba(13, 38, 27, 0.10);
+  --shadow-lg: 0 22px 54px rgba(13, 38, 27, 0.14);
+  --shadow-dock: 0 16px 38px rgba(13, 38, 27, 0.30);
+  --shadow-accent: 0 10px 24px rgba(21, 128, 61, 0.28);
 
   /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
